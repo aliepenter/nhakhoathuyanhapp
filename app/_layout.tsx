@@ -7,6 +7,7 @@ import React from "react";
 import * as SplashScreen from 'expo-splash-screen';
 import OTAUpdateManager from '@/components/home/OTAUpdateManager';
 import useAppActivity from '@/hooks/useAppActivity';
+import useScreenAnalytics from '@/hooks/useScreenAnalytics';
 
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({
@@ -42,6 +43,7 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   useAppActivity();
+  useScreenAnalytics();
   const toastConfig = {
     success: (props: any) => (
       <BaseToast

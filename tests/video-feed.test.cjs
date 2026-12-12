@@ -42,6 +42,7 @@ function fixture({response={code:200,data:[{video_url:`https://youtube.com/short
  const mod=load('screens/video/videos.screen.tsx',{
  react,'react-native':native,'react-native-safe-area-context':{SafeAreaView:'SafeAreaView'},'@react-navigation/native':{useIsFocused:()=>focused},
  'expo-router':{router:{}},'@expo/vector-icons':{Ionicons:'Icon'},'@react-native-async-storage/async-storage':{__esModule:true,default:{getItem:async k=>storage.get(k),setItem:async(k,v)=>storage.set(k,v)}},
+ '@/lib/screenAnalytics':{setVideoAnalyticsTab(){}},
  '@/lib/apiCall':{getVideos:async()=>{if(fail)throw Error('offline');return response;}},'@/utils/youtube':api,'@/components/video/FeedVideoCard':{__esModule:true,default:'Card'}
  });
  const render=()=>{cursor=0;const tree=mod.default();while(pendingEffects.length)pendingEffects.shift()();return all(tree);};

@@ -9,6 +9,7 @@ import AccountSwitcher, { normalizeSwitchAccounts, SwitchAccount } from '@/compo
 import { SERVER_URL } from '@/utils/uri';
 import * as Updates from 'expo-updates';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
+import { pauseAnalyticsIdentity } from '@/lib/screenAnalytics';
 
 export default function ProfileScreen() {
     const [flag, setFlag] = useState<boolean>(false);
@@ -31,6 +32,7 @@ export default function ProfileScreen() {
     }, [user]);
 
     const handleLogout = async () => {
+        pauseAnalyticsIdentity(true);
         try {
             if (user && expoPushToken && expoPushToken.data) {
                 try {
@@ -42,6 +44,8 @@ export default function ProfileScreen() {
             await logout();
         } catch (error) {
             Alert.alert("Đăng xuất thất bại", "Xin vui lòng thử lại sau");
+        } finally {
+            pauseAnalyticsIdentity(false);
         }
     };
 
@@ -114,6 +118,7 @@ export default function ProfileScreen() {
     const handleSwitch = async (id: number) => {
         if (switchLock.current || Number(user?.id) === id || !account.some(item => item.id === id)) return;
         switchLock.current = true; setSwitchingId(id);
+        pauseAnalyticsIdentity(true);
         try {
             const result = await updateMainStatus(id);
             if (!result) throw new Error('Phiên đăng nhập đã hết hạn.');
@@ -128,7 +133,7 @@ export default function ProfileScreen() {
             }
         } catch {
             Alert.alert('Chuyển tài khoản thất bại', 'Không thể chuyển tài khoản. Vui lòng thử lại.');
-        } finally { switchLock.current = false; setSwitchingId(null); }
+        } finally { switchLock.current = false; setSwitchingId(null); pauseAnalyticsIdentity(false); }
     };
 
     const handlePress = useCallback(async (url: any) => {

@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getVideos } from '@/lib/apiCall';
 import { FeedVideo, normalizeVideoFeed, normalizeVideoProgress, shuffleShorts } from '@/utils/youtube';
 import FeedVideoCard from '@/components/video/FeedVideoCard';
+import { setVideoAnalyticsTab } from '@/lib/screenAnalytics';
 
 const STORAGE_KEY = 'mybrace.video-library.v1';
 type Filter = 'videos' | 'shorts' | 'saved';
@@ -19,6 +20,9 @@ export default function VideosScreen() {
     const [shorts, setShorts] = useState<FeedVideo[]>([]);
     const [saved, setSaved] = useState<string[]>([]);
     const [filter, setFilter] = useState<Filter>('shorts');
+    useLayoutEffect(() => {
+        if (focused) setVideoAnalyticsTab(filter);
+    }, [focused, filter]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [storageError, setStorageError] = useState('');

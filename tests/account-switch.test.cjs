@@ -22,6 +22,7 @@ function screenFixture({getAccounts=async()=>({data:[{id:1,ho_va_ten:'A',avatar_
     const hooks=[],calls={updates:[],reloads:0,alerts:[],routes:[],refetches:0,logouts:0,cleanups:0};let cursor=0;
     const hookReact={...react,useState(initial){const i=cursor++;if(!(i in hooks))hooks[i]=initial;return [hooks[i],next=>{hooks[i]=typeof next==='function'?next(hooks[i]):next;}];},useRef(initial){const i=cursor++;if(!(i in hooks))hooks[i]={current:initial};return hooks[i];}};
     const mod=load('screens/home/profile/profile.screen.tsx',{
+        '@/lib/screenAnalytics':{pauseAnalyticsIdentity(){}},
         react:hookReact,'react-native':{...Object.fromEntries(['View','Text','Image','ScrollView','TouchableOpacity','Pressable'].map(x=>[x,x])),Alert:{alert:(...args)=>calls.alerts.push(args)},Linking:{}},
         '@/lib/apiCall':{deleteExpoToken:async()=>{calls.cleanups++;return cleanup();},logout:async()=>{calls.logouts++;return signOut();},getAllAccount:getAccounts,getAvatar:async()=>{throw Error('Missing avatar');},updateMainStatus:async id=>{calls.updates.push(id);return update(id);}},
         '@/constants':{icons:{}},'@/components/common/CustomButton':{__esModule:true,default:'CustomButton'},
