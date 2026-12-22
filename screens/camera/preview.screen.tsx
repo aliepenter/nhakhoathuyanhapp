@@ -14,6 +14,9 @@ import { SERVER_URI } from '@/utils/uri';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import NetInfo from '@react-native-community/netinfo';
+import * as SecureStore from 'expo-secure-store';
+
+const TOKEN_KEY = 'Dat.2624';
 
 interface PictureViewProps {
     picture: string;
@@ -103,7 +106,8 @@ export default function PreviewScreen({ picture, setPicture, status, id }: Pictu
     
     const handleUpload = async () => {
         setLoading(true);
-        const fileName = `${getToday('path')}.jpg`;
+        // Kèm mã khách hàng để hai người chụp cùng một giây không ghi đè ảnh của nhau.
+        const fileName = `${getToday('path')}_${user?.id ?? 0}.jpg`;
         let uploadUri = picture;
         try {
             // Normalize EXIF orientation before upload (fixes iOS 90° rotation bug)
@@ -126,6 +130,11 @@ export default function PreviewScreen({ picture, setPicture, status, id }: Pictu
                 throw new Error('Thiết bị đang mất kết nối internet');
             }
 
+            const token = await SecureStore.getItemAsync(TOKEN_KEY);
+            if (!token) {
+                throw new Error('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại');
+            }
+
             const maxRetries = 5;
             let responseData: any = null;
             let lastUploadError: any = null;
@@ -135,6 +144,7 @@ export default function PreviewScreen({ picture, setPicture, status, id }: Pictu
                     const formData = createSelfieFormData(uploadUri, fileName);
                     const response = await fetch(`${SERVER_URI}/file/upload-selfie`, {
                         method: 'POST',
+                        headers: { Authorization: `Bearer ${token}` },
                         body: formData,
                     });
 
