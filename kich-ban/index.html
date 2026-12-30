@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kịch bản phần mềm NKTA</title>
+<meta name="claude:search" content="Sổ tay tương tác hướng dẫn nhân viên phòng khám nha khoa dùng phần mềm nội bộ. Người xem chọn vai trò, chọn một trong 16 kịch bản, rồi bấm từng bước trên màn hình mô phỏng có chỉ chỗ cần bấm. Trang còn có sơ đồ trạng thái lịch hẹn bấm được, checklist đầu ngày và cuối ngày, danh sách lỗi hay gặp và mẫu báo lỗi. Tên khác: hướng dẫn sử dụng, SOP, user guide.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1710);--ink:light-dark(#15240f,#e9f2e5);--soft:light-dark(#50614a,#a9bba2);--pale:light-dark(#eef7e9,#18261a);--line:light-dark(#d3e2cb,#2d4230);--green:light-dark(#2f7d13,#84d25f);--deep:light-dark(#17430f,#12300d);--hot:#e85a0c;--warnbg:light-dark(#fff0e4,#3a2110);--warn:light-dark(#8a3300,#ffb98c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:700;letter-spacing:-.01em}h3{font-size:18px;line-height:1.3;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.w{max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+header{background:var(--deep);color:#fff}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:10px}
+header b{font-size:17px;font-weight:600}header small{font-size:14px;color:#cfe6c4;margin-left:10px;font-weight:400}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;min-height:44px}
+nav a:hover{background:#ffffff1f}nav a[aria-current]{background:#fff;color:#17430f}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.main{padding-block:24px 56px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.chip:hover{border-color:var(--green)}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:light-dark(#fff,#0e1710)}
+.rolecard{margin-top:14px;padding:14px 18px;background:var(--pale);border-radius:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 28px}
+.rolecard b{display:block;font-weight:600}
+.app{display:grid;grid-template-columns:282px minmax(0,1fr);gap:32px;margin-top:22px;align-items:start}
+.list summary{display:none}.list h3{margin:18px 0 6px;font-size:14px;color:var(--soft)}.list h3:first-child{margin-top:0}
+.list ul{list-style:none;padding:0}
+.kb{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;min-height:44px;font-size:15px;line-height:1.4}
+.kb span:first-child{flex:none;width:42px;font-weight:600;color:var(--green)}.kb:hover{background:var(--pale)}
+.kb[aria-current]{background:var(--green);color:light-dark(#fff,#0e1710);font-weight:500}.kb[aria-current] span{color:inherit}
+.kb svg{flex:none;margin-left:auto;width:18px;margin-top:2px}
+.sub{color:var(--soft);margin-top:8px;max-width:70ch}
+.track{display:flex;flex-wrap:wrap;gap:10px 12px;margin:16px 0 14px}
+.seg{display:grid;gap:4px}.seg>span{font-size:13px;white-space:nowrap;font-weight:500;color:var(--soft)}.seg.on>span{color:var(--ink)}
+.dots{display:flex}
+.dot{width:33px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dot i{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--pale);border:1px solid var(--line);font:500 14px/1 "Be Vietnam Pro",sans-serif}
+.dot.past i{background:light-dark(#cfe9c3,#2c5220);border-color:transparent}.dot[aria-current] i{background:var(--hot);border-color:var(--hot);color:#fff}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:24px;align-items:start}
+.cap{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}
+.who{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px}
+.who b{background:var(--pale);border-radius:6px;padding:3px 10px;font-weight:600}
+.act{font-size:22px;line-height:1.3;font-weight:600;text-wrap:pretty}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:11px 14px;font-size:15px}
+.hand{font-size:15px;color:var(--soft)}
+.go{display:flex;gap:8px;margin-top:4px}
+.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn:hover{border-color:var(--green)}.btn.p{flex:1;background:var(--green);border-color:var(--green);color:light-dark(#fff,#0e1710)}.btn:disabled{opacity:.45;cursor:default}
+.tog{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}.tog input{width:20px;height:20px;accent-color:var(--hot);flex:none}
+.say{min-height:24px;font-size:15px;font-weight:500;color:var(--warn)}.say:empty{display:none}
+.after{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}.links a{padding:9px 0;min-height:44px}
+.all{list-style:none;padding:0;border-top:1px solid var(--line);margin-top:10px}
+.all li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.all b{font-weight:600}.all small{font-size:15px;color:var(--soft)}.all button{border:0;background:none;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:32px}
+.all p{color:var(--soft);font-size:15px}.all p.ww{color:var(--warn)}
+/* màn hình mô phỏng */
+.mock{color-scheme:light;position:relative;container-type:inline-size;background:#f5f7f5;color:#1f2a1c;border-radius:14px;border:1px solid #c9d6c4;overflow:hidden;font-size:14px;line-height:1.4;box-shadow:0 14px 34px -18px #17430f66}
+.top{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e2e8df;padding:9px 14px}
+.top .cr{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .in{min-height:36px;white-space:nowrap}
+.body{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.side{background:#fff;border-right:1px solid #e2e8df;padding:12px 8px;font-size:13px}.side span{display:block;padding:7px 10px;border-radius:7px}.side .on{background:#e7f5df;color:#2f7d13;font-weight:600}
+.pane{padding:14px;min-height:360px;position:relative}
+.card{background:#fff;border:1px solid #e2e8df;border-radius:11px;padding:14px}.card+.card,.card+.bar,.bar+.card{margin-top:12px}
+.dlg{background:#fff;border-radius:13px;padding:16px;box-shadow:0 12px 40px #0003;max-width:620px;margin:auto}.shade{background:#0f1f0a59;margin:-14px;padding:20px 14px;min-height:388px}
+.mh{font-size:17px;font-weight:600}.ms{color:#5c6b57;font-size:13px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:11px 12px;margin-top:12px}.f{border-radius:8px}.f.wide{grid-column:1/-1}
+.lb{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;margin-bottom:4px}.lb i{color:#c81e1e;font-style:normal}
+.in{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px 11px;border:1px solid #cfd8cb;border-radius:8px;background:#fff}.in.ph{color:#74806f}.in.dd::after{content:"";margin-left:auto;width:7px;height:7px;border:solid #5c6b57;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.bar.end{justify-content:flex-end}
+.bw{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.b{border:1px solid #cfd8cb;background:#fff;border-radius:8px;padding:8px 14px;min-height:38px;font-weight:600;color:#1f2a1c}.b.g1{background:#3b8f18;border-color:#3b8f18;color:#fff}.b.g2{background:#eef8e8;border-color:#7cbf5e;color:#2f7d13}.b.off{opacity:.5}
+.q{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:0;background:#1d5fc4;color:#fff;font:700 13px/20px sans-serif;padding:0}.q::after{content:"";position:absolute;inset:-9px}
+.tip{position:absolute;z-index:9;width:min(290px,calc(100% - 20px));background:#12274a;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px #0005}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px 14px;border-bottom:1px solid #e2e8df;margin:12px 0}.tabs span{flex:none;padding:7px 1px;font-weight:500;color:#55634f;border-bottom:2px solid transparent;font-size:13px}.tabs .on{color:#2f7d13;border-color:#3b8f18;font-weight:600}
+.ph1{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.ph1 .nm{flex:1 1 130px;font-weight:600}.ph1 .nm small{display:block;font-weight:400}.ph1 div:not(.nm){font-size:13px;color:#55634f;border-radius:6px}.ph1 b{display:block;color:#1f2a1c;font-size:14px}.ph1 .r b{color:#c81e1e}.ph1 .gr b{color:#2f7d13}
+.kan{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:9px;margin-top:12px;align-items:start}.col{border-radius:11px;padding:9px;min-height:210px}.col>b{display:flex;justify-content:space-between;gap:6px;font-weight:600;font-size:13px;margin-bottom:8px}
+.kc{background:#fff;border-radius:9px;padding:10px;border:1px solid #00000014}.kc+.kc{margin-top:8px}.kc strong{display:flex;gap:6px;align-items:center;font-weight:600}.kc strong::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f7be0;flex:none}.kc.wi strong::before{background:#ef7f1a}.kc small{display:block;font-size:13px;color:#55634f}
+.menu{border:1px solid #cfd8cb;border-radius:8px;margin-top:8px;background:#fff;overflow:visible}.menu em{display:block;padding:6px 9px;font-style:normal;font-size:13px;color:#55634f}.menu button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #e8ede6;background:none;padding:8px 9px;min-height:38px;font-weight:500}
+.rows{display:grid;gap:7px;margin-top:10px}.row{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;padding:9px 11px;border:1px solid #e2e8df;border-radius:8px;background:#fff}.row>:first-child{flex:1 1 150px;font-weight:500}.row small{font-size:13px;color:#55634f;font-weight:400}.tag{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:#e7f5df;color:#2b7011}.tag.o{background:#ffe9d6;color:#8a3a00}.tag.x{background:#fde2e2;color:#a31515}
+.ck{display:inline-flex;align-items:center;gap:8px;padding:5px 7px;border-radius:7px;font-weight:500}.ck::before{content:"";width:18px;height:18px;border-radius:4px;border:2px solid #8a9785;flex:none}.ck.on::before{background:#3b8f18 linear-gradient(#fff,#fff) center/8px 3px no-repeat;border-color:#3b8f18}.ck.ra::before{border-radius:50%}.ck.ra.on::before{background:#fff;border:6px solid #3b8f18}
+.note{background:#fff7d6;border:1px solid #ecd98a;border-radius:8px;padding:10px 12px;margin-top:12px}
+.drop{border:2px dashed #9dbd8e;border-radius:10px;padding:20px;text-align:center;color:#2f7d13;font-weight:600;margin-top:12px}.drop small{display:block;color:#55634f;font-weight:400;font-size:13px}
+.hotx{position:relative;cursor:pointer;outline:3px solid var(--hot)!important;outline-offset:3px;z-index:2;animation:pu 1.6s infinite}
+.tabs .hotx{outline-offset:-3px;border-radius:6px;padding-inline:8px;animation:none}
+@keyframes pu{50%{outline-color:#e85a0c70;outline-offset:6px}}
+.foot{font-size:14px;color:var(--soft);margin-top:10px}
+.band{background:var(--pale)}.band .w{padding-block:clamp(32px,4vw,56px)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px;padding:0;list-style:none;margin-top:20px}.rules b{display:block;font-weight:600;font-size:17px}
+.go4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 36px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.go4 a{display:inline-block;font-weight:600;padding:4px 0}
+/* luồng */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.st{color:#1f2a1c;border:0;border-radius:12px;padding:14px;min-height:92px;text-align:left;font-weight:600;font-size:17px;display:flex;flex-direction:column;gap:4px;transition:opacity .15s}.st small{font-weight:400;font-size:14px}.st.far{opacity:.42}.st.now{outline:4px solid var(--hot);outline-offset:2px}.st.nx{box-shadow:0 0 0 2px #3b8f18}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.info{display:grid;gap:12px;margin-top:20px}.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;font-weight:500}.trail span+span::before{content:"→ ";color:var(--soft)}
+/* checklist, lỗi */
+.ckl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px;margin-top:22px}
+.ckl label{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.ckl input{width:24px;height:24px;flex:none;accent-color:#3b8f18}.ckl b{font-weight:600;display:block}.ckl label:has(:checked) span{opacity:.55}
+.pb{height:8px;border-radius:4px;background:var(--pale);margin:12px 0 4px;overflow:hidden}.pb i{display:block;height:100%;background:var(--green)}
+.inp{width:100%;min-height:48px;border:1px solid light-dark(#9db294,#4b664e);border-radius:10px;background:var(--bg);padding:10px 14px;font-size:16px}
+.err{border-bottom:1px solid var(--line)}.err summary{padding:14px 0;font-weight:600;cursor:pointer;min-height:48px}.err div{padding:0 0 16px 18px;display:grid;gap:6px;max-width:70ch}
+.frm{display:grid;gap:12px}.frm label{display:grid;gap:5px;font-weight:500;font-size:15px}.out{white-space:pre-wrap;background:var(--pale);border-radius:10px;padding:14px;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr);gap:18px}.list{border:1px solid var(--line);border-radius:12px;padding:0 14px}.list summary{display:flex;align-items:center;min-height:50px;font-weight:600;cursor:pointer}.list[open]{padding-bottom:12px}.list .cols{columns:2;column-gap:20px}.list .cols section{break-inside:avoid;padding-top:4px}.list h3{margin-top:8px}}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr);gap:16px}.cap{order:-1;position:static}.track{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*clamp(16px,3vw,40px));padding-inline:clamp(16px,3vw,40px);scrollbar-width:none}.seg{flex:none}.dot{width:40px}.two{grid-template-columns:minmax(0,1fr)}
+.go{position:fixed;inset:auto 0 0;z-index:20;margin:0;padding:10px max(16px,3vw);background:var(--bg);border-top:1px solid var(--line)}.kbv{padding-bottom:70px}}
+@media(max-width:620px){header .w{padding-block:10px 6px}header small{display:block;margin:0}nav{margin:0 -8px;width:calc(100% + 16px);justify-content:space-between;gap:0}nav a{padding:11px 7px;font-size:14px}.roles{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.roles .chip{flex:none}.list .cols{columns:1}.all li{grid-template-columns:minmax(0,1fr)}.flow{gap:9px}.st{padding:11px;font-size:15px;min-height:84px}.st small{font-size:13px}.act{font-size:20px}}
+@container(max-width:560px){.body{grid-template-columns:minmax(0,1fr)}.side{display:none}.kan{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.col{min-height:130px}.top .sx{display:none}.pane{padding:12px;min-height:0}.shade{margin:-12px;padding:14px 10px;min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><div><b>Kịch bản phần mềm NKTA</b><small>Bản nháp 1, 30/12/2026</small></div>
+<nav aria-label="Các phần"><a href="#kb1" data-v="kb">Kịch bản</a><a href="#luong" data-v="luong">Luồng khám</a><a href="#checklist" data-v="checklist">Checklist</a><a href="#loi" data-v="loi">Lỗi hay gặp</a></nav></div></header>
+<main id="app"></main>
+<script>
+{
+/* ---------- Dữ liệu chung ---------- */
+const HL='https://thuyanherp-user-guide.hilab.cloud/';
+const ROLE={
+ LT:['Lễ tân','Tạo hồ sơ, đặt lịch, đón khách, in giấy tờ, thanh toán, lập phiếu thu chi.','Tạo phiếu khám, duyệt phiếu thu chi.'],
+ BS:['Bác sĩ','Phiếu khám, kế hoạch điều trị, chốt dịch vụ, buổi điều trị, đơn thuốc, đơn labo.','Thu tiền thay lễ tân.'],
+ DD:['Điều dưỡng','Nhận khách tại ghế, chuyển trạng thái, nhập buổi điều trị cùng bác sĩ, vật tư.','Tạo phiếu khám.'],
+ XQ:['X-Quang','Nhận khách ở cột X-Quang, tải phim lên, trả khách về bác sĩ.','Đặt lịch mới.'],
+ CS:['CSKH','Nhắc lịch, gọi sau điều trị, ghi kết quả cuộc gọi.','Sửa hồ sơ bệnh án.'],
+ KT:['Kế toán','Duyệt phiếu thu chi, đối soát thanh toán và hoá đơn trên MISA.','Lập phiếu thanh toán thay lễ tân.'],
+ QL:['Quản lý chi nhánh','Tài khoản, hình thức thanh toán, dữ liệu khách cũ, duyệt, kiểm cuối ngày.',''],
+ LB:['Labo','Nhận đơn, cập nhật tiến độ.','']
+};
+const rn=r=>r.split(' ').map((x,i)=>i&&!['CS','XQ'].includes(x)?ROLE[x][0].toLowerCase():ROLE[x][0]).join(', ');
+
+/* Lời giải thích khi bấm dấu ? trên màn hình mô phỏng */
+const EX={
+ branch:'Mọi thứ nhập vào đều ghi cho chi nhánh đang chọn ở đây. Chọn nhầm sẽ làm sai lịch, doanh thu và kho của cả hai cơ sở.',
+ search:'Gõ số điện thoại trước vì tên khách rất hay trùng, còn số điện thoại thường chỉ ra đúng một người.',
+ addr:'Chỉ ghi số nhà, tên đường, tổ hoặc thôn. Ví dụ “12 Hoàng Văn Thụ, tổ 5”. Ghi thêm phường, tỉnh ở đây thì địa chỉ trên hoá đơn bị lặp.',
+ ward:'Phường và tỉnh chọn ở ô riêng này, không gõ vào ô Địa chỉ.',
+ weight:'Trẻ từ 72 tháng tuổi trở xuống bắt buộc có cân nặng, thiếu thì không lưu được hồ sơ.',
+ guard:'Người giám hộ nằm ở tab Bổ sung. Hồ sơ của trẻ nhỏ thiếu mục này sẽ không lưu được.',
+ atype:'Tư vấn dành cho khách chưa có dịch vụ trên phần mềm. Điều trị dành cho khách đã có dịch vụ được chốt.',
+ dur:'Thời lượng quyết định khoảng giờ bị giữ trên lịch của bác sĩ. Ghi ngắn quá thì khách sau phải chờ.',
+ assist:'Không cần chọn phụ tá lúc đặt lịch. Bác sĩ chọn điều dưỡng khi ghi buổi điều trị.',
+ svc:'Danh sách lấy từ kế hoạch điều trị đã chốt. Trống nghĩa là khách chưa có dịch vụ trên phần mềm: khách cũ làm KB4, khách mới đặt loại Tư vấn.',
+ find:'Mở ra các khung giờ còn trống của bác sĩ. Chọn được cả giờ và thời lượng.',
+ vit:'Cần nhập đủ dấu hiệu sinh tồn mới lưu được phiếu. Huyết áp ghi dạng 120/80.',
+ tpl:'Mẫu phiếu khám điền sẵn nội dung theo loại dịch vụ. Bác sĩ chỉ sửa phần khác.',
+ xr:'Chọn Có thì phải có phim X-Quang trong phiếu. Chọn Không thì ghi lý do.',
+ disc:'Kiểm tra giảm giá ngay ở bước này. Sau khi dịch vụ có giao dịch thanh toán thì không sửa được chiết khấu.',
+ vat:'VAT lấy theo cấu hình dịch vụ. Bác sĩ sửa được ở kế hoạch điều trị, còn màn hình thanh toán thì không.',
+ lock:'Chỉ dịch vụ đã chốt mới hiện ở tab Điều trị và mới thu tiền được. Dịch vụ chưa chốt không vào báo cáo doanh thu.',
+ doer:'Phần mềm tự điền bác sĩ phụ trách chuyên môn của chi nhánh. Để nguyên, còn người trực tiếp làm ghi ở ô Hỗ trợ 1.',
+ sup1:'Ghi bác sĩ trực tiếp làm cho khách. Ô này bắt buộc và là căn cứ tính hoa hồng, ghi sai là tính sai người.',
+ nurse:'Điều dưỡng ghi ở ô riêng, tối đa 2 người.',
+ next:'Chọn ngày và nội dung buổi sau ngay tại đây. Lưu một lần là có cả buổi điều trị và lịch hẹn mới.',
+ close:'Tick ô này là đóng hẳn dịch vụ. Chỉnh nha hằng tháng vẫn đang làm tiếp nên không tick.',
+ due:'Đây là số phải thu, đã gồm giảm giá và VAT. Không tự cộng trừ lại.',
+ debt:'Công nợ là phần khách còn phải trả. Thu xong mà số này khác dự tính thì kiểm tra lại phiếu trước khi khách về.',
+ method:'Chọn đúng ngân hàng và cách trả, ví dụ CK BIDV hay POS Agribank, để hoá đơn MISA nhận đúng hình thức.',
+ method2:'Khách trả hai cách thì thêm một dòng nữa. Tổng các dòng phải bằng số thu lần này.',
+ draft:'Tạo hoá đơn nháp rồi thì phiếu thanh toán bị khoá, chỉ còn sửa được ghi chú. Vì vậy phải xem kỹ số tiền trước.',
+ mkh:'Mã khách trên MISA gồm chữ MKH và 6 số, ví dụ MKH000123. Mã lệch thì kế toán không khớp được khách.',
+ kct:'KCT là không chịu thuế. Khác với thuế suất 0%, nên không chọn 0% thay cho KCT.',
+ code:'Mã khách phải trùng với số trên i-Dental và giấy tờ cũ. Lệch thì sửa theo số cũ.',
+ paid:'Ghi đủ số khách đã trả trước đây. Thiếu thì phần mềm tính thành công nợ.',
+ imp:'Kiểm tra kỹ trước khi bấm. Khi khách đã có thanh toán, điều trị hoặc lịch hẹn mới sau khi chuyển đổi thì không xoá bản này được.',
+ lab:'Bấm nút này là sinh ngay một đơn nháp, kể cả khi chưa điền gì. Không bấm thử trên trang thật.',
+ short:'Còn thiếu là số cần chuẩn bị trừ đi số đã chuẩn bị. Khác 0 là phải xuất thêm.',
+ brole:'Để trống chi nhánh nghĩa là người này xem được toàn hệ thống. Luôn chọn chi nhánh.',
+ user:'Tên đăng nhập không sửa được về sau, nên kiểm tra chính tả trước khi lưu.',
+ called:'Lịch loại Điều trị tự đánh dấu Đã gọi khi chuyển sang Đã xác nhận hoặc Khách huỷ. Các trường hợp khác phải đánh dấu tay.',
+ reason:'Bắt buộc có lý do. CSKH và quản lý đọc lý do này để biết có nên gọi lại không.',
+ delay:'Chọn 15 đến 120 phút. Giờ của khách sau lùi theo, nên nhớ báo khách.'
+};
+
+/* ---------- Mảnh ghép màn hình ---------- */
+const Q=i=>EX[i]?`<button type="button" class="q" data-q="${i}" aria-label="Giải thích thêm">?</button>`:'';
+const B=(i,l,k='g1')=>`<span class="bw"><button type="button" class="b ${k}" data-t="${i}">${l}</button>${Q(i)}</span>`;
+const F=(i,l,v,o='')=>`<div class="f ${o.includes('w')?'wide':''}" data-t="${i}"><div class="lb">${l}${o.includes('r')?'<i>*</i>':''}${Q(i)}</div><div class="in ${o.includes('d')?'dd':''} ${v?'':'ph'}">${v||(o.includes('d')?'Chọn':'Nhập')}</div></div>`;
+const G=(...a)=>`<div class="g">${a.join('')}</div>`;
+const CK=(i,l,on,ra='')=>`<span class="bw"><span class="ck ${on?'on':''} ${ra}" data-t="${i}">${l}</span>${Q(i)}</span>`;
+const RA=(l,i,opts,on)=>`<div class="f wide"><div class="lb">${l}<i>*</i>${Q(i)}</div><div class="bar" style="margin-top:0">${opts.map(o=>`<span class="ck ra ${o[1]===on?'on':''}" data-t="${o[0]}">${o[1]}</span>`).join('')}</div></div>`;
+const shell=(menu,crumb,inner)=>`<div class="top"><span class="cr">${crumb}</span><span class="bw"><span class="in dd" data-t="branch">NKTA Cơ sở mẫu</span>${Q('branch')}</span><span class="in ph sx">Tìm kiếm</span></div><div class="body"><div class="side" aria-hidden="true">${['Lịch hẹn','Khách hàng','Báo cáo','Tài chính','Dịch vụ','Kho','Labo','Quản lý nhân sự','Cài đặt'].map(m=>`<span class="${m===menu?'on':''}">${m}</span>`).join('')}</div><div class="pane">${inner}</div></div>`;
+const dlg=(menu,crumb,h,sub,inner)=>shell(menu,crumb,`<div class="shade"><div class="dlg"><div class="mh">${h}</div><div class="ms">${sub}</div>${inner}</div></div>`);
+
+const COL={chua:['Chưa xác nhận','#e9e5fd'],da:['Đã xác nhận','#d9f3e1'],cho:['Đang chờ','#ffe2d2'],kham:['Đang khám','#d8e9ff'],xq:['X-Quang','#e0e5ea'],xong:['Hoàn thành khám','#dcf0c9'],ve:['Đã ra về','#cfe9e5'],huy:['Khách huỷ','#fbd9d9'],kd:['Không đến','#efdfcd']};
+/* thẻ lịch: to = các trạng thái trong menu */
+const C=(o={})=>`<div class="kc ${o.wi?'wi':''}"><strong>${o.n||'Khách mẫu A'}</strong><small>${o.h||'09:00'} · ${o.b||'BS mẫu'}</small><small>${o.s||'Tư vấn'}</small>${o.x||''}${o.to?`<div class="menu"><em>Chuyển trạng thái</em>${o.to.map(k=>`<button type="button" data-t="to-${k}">${COL[k][0]}</button>`).join('')}</div>`:''}</div>`;
+const K=(cols,extra='')=>shell('Lịch hẹn','Danh sách hẹn',`<div class="bar" style="margin:0"><span class="in">Hôm nay</span><span class="in dd">Tất cả bác sĩ</span><span style="flex:1"></span>${B('add','Thêm lịch hẹn')}</div>${extra}<div class="kan" style="--n:${cols.length}">${cols.map(([k,...c])=>`<div class="col" style="background:${COL[k][1]}"><b><span>${COL[k][0]}</span><span>${c.length}</span></b>${c.join('')}</div>`).join('')}</div>`);
+
+const find=(hit)=>shell('Lịch hẹn','Danh sách hẹn',`<div class="card"><div class="f" data-t="search"><div class="lb">Tìm kiếm ${Q('search')}</div><div class="in">0900 000 555</div></div><div class="rows">${hit?`<div class="row" data-t="hit"><span>Khách mẫu A<br><small>0900 000 555 · MKH000123</small></span><span class="tag">Có hồ sơ</span></div>`:`<div class="row"><span>Không tìm thấy kết quả</span></div>`}</div></div><div class="bar">${B('newc','Tạo khách hàng mới',hit?'':'g1')}${B('quick','Tạo Nhanh Hồ Sơ','')}</div>`);
+const cust=(tab,o={})=>dlg('Khách hàng','Tạo mới','Tạo khách hàng mới','Tạo mới và chỉnh sửa thông tin khách hàng',`<div class="tabs"><span class="${tab?'':'on'}" data-t="tab0">Thông tin chung</span><span class="${tab?'on':''}" data-t="tab1">Bổ sung</span></div>${tab?G(F('job','Nghề nghiệp',''),F('nat','Quốc tịch','Việt Nam','d'),F('ins','Loại bảo hiểm','','d'),F('guard','Người giám hộ (trẻ em)','Phụ huynh mẫu, 0900 000 555','w')):G(F('name','Họ và tên',o.kid?'Bé mẫu B':'Khách mẫu A','r'),F('phone','Số điện thoại','0900 000 555','r'),F('dob','Ngày sinh',o.kid?'12/03/2023':'12/03/1995','r'),...(o.kid?[F('weight','Cân nặng','14 kg','r')]:[]),F('addr','Địa chỉ','12 Hoàng Văn Thụ, tổ 5','rw'),F('prov','Tỉnh/Thành phố','Chọn tỉnh','d'),F('ward','Phường/Xã','Chọn phường','d'),F('br','Chi nhánh','NKTA Cơ sở mẫu','rd'),...(o.code?[F('code','Mã khách hàng','000123'),F('mcode','Mã KH MISA','MKH000123')]:[]))}<div class="bar end"><button type="button" class="b">Đóng</button>${B('save','Lưu thông tin')}</div>`);
+const quick=()=>dlg('Lịch hẹn','Danh sách hẹn','Tạo Nhanh Hồ Sơ','Dùng cho khách đến không hẹn',G(F('name','Họ và tên','Khách mẫu C','r'),F('phone','Số điện thoại','0900 000 555','r'))+`<div class="bar end"><button type="button" class="b">Đóng</button>${B('save','Lưu')}</div>`);
+const appt=(o={})=>dlg('Lịch hẹn','Danh sách hẹn',o.edit?'Xem thông tin lịch hẹn':'Thêm lịch hẹn','Thêm mới, chỉnh sửa lịch hẹn khách hàng',G(RA('Loại lịch hẹn','atype',[['ty0','Tư vấn'],['ty1','Điều trị']],o.dt?'Điều trị':'Tư vấn'),F('cus','Khách hàng','Khách mẫu A','rd'),F('doc','Bác sĩ',o.doc||'BS mẫu','rd'),F('assist','Phụ tá','','d'),F('svc',o.dt?'Dịch vụ điều trị':'Dịch vụ tư vấn',o.dt?'Chỉnh nha mắc cài, hàm trên':'Khám và tư vấn','rd'),F('date','Ngày đặt lịch',o.date||'Hôm nay','rd'),F('time','Giờ hẹn',o.time||'09:00','rd'),F('dur','Thời lượng','30 phút','rd'),...(o.st?[F('stt','Trạng thái đặt lịch',o.st,'d'),F('reason','Lý do',o.why||'','w')]:[]))+`<div class="bar">${B('find','Hỗ trợ đặt lịch','g2')}<span style="flex:1"></span><button type="button" class="b">Đóng</button>${B('save','Lưu')}</div>`);
+
+const TAB=['Thông tin chung','Khám bệnh','Kế hoạch điều trị','Điều trị','Thanh toán','Tổng kết bệnh án','Hình ảnh','Lịch hẹn','Labo','Chuyển đổi dữ liệu cũ'];
+const prof=(tab,inner,o={})=>shell('Khách hàng','Chi tiết khách hàng',`<div class="card ph1"><div class="nm">Khách mẫu A<small class="ms">0900 000 555</small></div><div>Phát sinh<b>${o.a||'2.000.000'}</b></div><div class="gr">Thanh toán<b>${o.b||'0'}</b></div><div class="r" data-t="debt"><span class="bw">Công nợ ${Q('debt')}</span><b>${o.c||'2.000.000'}</b></div><div>Tiền hoàn<b>${o.h||'0'}</b></div></div><div class="tabs">${TAB.map((t,i)=>`<span class="${i===tab?'on':''}" data-t="tab${i}">${t}</span>`).join('')}</div>${inner}`);
+const card=(...a)=>`<div class="card">${a.join('')}</div>`;
+const examList=()=>prof(1,card('<div class="mh">Phiếu khám</div><div class="rows"><div class="row"><span>Chưa có phiếu khám</span></div></div>',`<div class="bar">${B('addex','+ Thêm phiếu khám')}</div>`),{a:'0',c:'0'});
+const exam=()=>prof(1,card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Phiếu khám</span>${B('tpl','Chọn mẫu phiếu khám','g2')}</div>`,G(F('why','Lý do khám bệnh','Ê buốt răng hàm dưới','rw'),F('his','Quá trình bệnh lý','Đau khi ăn lạnh, khoảng 2 tuần','rw'),F('past','Tiền sử','Dị ứng: Không · Bản thân: Không · Gia đình: Không','rw')),`<div data-t="vit" class="f" style="margin-top:12px"><div class="lb">Toàn thân, dấu hiệu sinh tồn<i>*</i>${Q('vit')}</div><div class="g" style="margin-top:0"><div class="in">120/80 mmHg</div><div class="in">78 lần/phút</div><div class="in">36,6 độ C</div><div class="in">18 lần/phút</div><div class="in">55 kg</div><div class="in">160 cm</div></div></div>`,G(F('spec','Khám chuyên khoa','Nội miệng: răng 36 sâu mặt nhai','rw'))),{a:'0',c:'0'});
+const examX=(yes,up)=>prof(1,card('<div class="mh">Các xét nghiệm, cận lâm sàng cần làm</div>',G(RA('Chụp X-Quang','xr',[['xyes','Có'],['xno','Không, ghi rõ']],yes?'Có':'Không, ghi rõ'),yes?F('xk','Loại X-Quang','Phim quanh chóp','d'):F('xw','Lý do','Tổn thương nhìn rõ, chưa cần phim')),yes?`<div class="drop" data-t="up">${up?'Đã tải phim-mau-36.jpg':'Nhấn để tải lên hoặc kéo thả file vào đây'}<small>Tối đa 10 file, mỗi file 20 MB</small></div>`:'',G(F('sum','Tóm tắt bệnh án','Răng 36 sâu, chưa tổn thương tuỷ','rw')),`<div class="bar end"><button type="button" class="b">Đóng</button>${B('esave','Lưu','g2')}${B('eplan','Lưu & Thêm Kế Hoạch Điều Trị')}</div>`),{a:'0',c:'0'});
+const examMin=()=>shell('Lịch hẹn','Danh sách hẹn',`<div class="kan" style="--n:2;margin:0"><div class="col" style="background:${COL.kham[1]}"><b><span>Đang khám</span><span>1</span></b>${C({s:'Đã có phim'})}</div><div class="col" style="background:${COL.xq[1]}"><b><span>X-Quang</span><span>0</span></b></div></div><div class="card" data-t="mini"><div class="bar" style="margin:0"><span style="flex:1"><b>Phiếu khám đang mở</b><br><span class="ms">Khách mẫu A, đang thu gọn</span></span><span class="tag o">Bấm để mở lại</span></div></div>`);
+const plan=(o={})=>prof(2,card('<div class="mh">Kế hoạch điều trị</div>',G(F('psv','Dịch vụ','Trám răng composite','d'),F('ptooth','Vị trí răng/hàm','36','d')),`<div class="rows"><div class="row"><span>Trám răng composite<br><small>Răng 36 · 1 cái · 500.000</small></span><span data-t="disc" class="f"><span class="lb" style="margin:0">Giảm giá ${Q('disc')}</span>50.000</span><span class="f"><span class="lb" style="margin:0">VAT ${Q('vat')}</span>KCT</span><b>450.000</b>${CK('lock',o.lock?'Đã chốt':'Chốt dịch vụ',o.lock)}</div></div>`,`<div class="bar"><span class="ms" style="flex:1">Tổng 450.000 · ${o.lock?'Đã chốt 450.000':'Chưa chốt 450.000'}</span>${B('psign','Ký tên','')}${B('psave','Lưu & In')}</div>`),{a:o.lock?'450.000':'0',c:o.lock?'450.000':'0'});
+const rx=()=>prof(2,card(`<div class="bar" style="margin:0"><span class="ms">Dịch vụ</span><span class="ms">Sản phẩm</span><span class="tag">Toa thuốc</span></div>`,G(F('rdx','Chẩn đoán','K02.1 – Sâu ngà răng','r'),F('rmed','Thuốc','Thuốc giảm đau mẫu','d'),F('rdo','Cách dùng','Ngày 2 lần, sau ăn','w')),`<div class="bar end">${B('rsave','Lưu toa thuốc')}</div>`),{a:'450.000',c:'450.000'});
+const treat=(o={})=>prof(3,card(`<div class="rows" style="margin:0"><div class="row" data-t="tsv"><span>${o.cn?'Chỉnh nha mắc cài<br><small>Hàm trên</small>':'Trám răng composite<br><small>Răng 36</small>'}</span><span class="tag">Đang điều trị</span></div></div>`,G(F('doer','Bác sĩ thực hiện','BS phụ trách chi nhánh','rd'),F('sup1','Hỗ trợ 1','BS mẫu','rd'),F('nurse','Điều dưỡng 1, 2','Điều dưỡng mẫu','d'),F('tct','Nội dung điều trị',o.cn?'Thay dây cung, kiểm tra mắc cài':'Làm sạch xoang, trám composite','w'),F('next','Ngày và nội dung kế tiếp',o.cn?'30/01/2027, chỉnh nha tháng tiếp theo':'Không hẹn','wd')),`<div class="bar">${CK('close','Hoàn thành điều trị (đóng dịch vụ)',!o.cn)}</div><div class="bar">${B('more','+ Yêu cầu thêm vật tư','g2')}<span style="flex:1"></span>${B('tsave','Lưu')}</div>`),{a:o.cn?'30.000.000':'450.000',b:o.cn?'12.000.000':'0',c:o.cn?'18.000.000':'450.000'});
+const money=(v={})=>({a:'2.000.000',b:v.paid?'2.000.000':'0',c:v.paid?'0':'2.000.000'});
+const payList=(o={})=>prof(4,card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Phiếu thanh toán</span>${B('newpay','Thanh toán')}</div>`,o.paid?`<div class="rows"><div class="row"><span>HD_MAU_001<br><small>CK BIDV · hôm nay</small></span><b>2.000.000</b><span class="bar" style="margin:0">${B('view','Xem','')}${B('prn','In','')}${B('del','Xoá','')}</span></div></div>`:'<div class="rows"><div class="row"><span>Chưa có phiếu nào</span></div></div>'),money(o));
+const pay=(o={})=>prof(4,card(`<div class="mh">Dịch vụ và sản phẩm thanh toán</div>`,o.lk?'<div class="note">Phiếu thanh toán đã tạo hóa đơn nháp meInvoice. Chỉ được phép chỉnh sửa ghi chú.</div>':'',`<div class="rows"><div class="row"><span>Nhổ răng khôn<br><small>Răng 38 · đơn giá 2.200.000</small></span><span class="f" data-t="disc"><span class="lb" style="margin:0">Chiết khấu ${Q('disc')}</span>200.000</span><span class="f" data-t="due"><span class="lb" style="margin:0">Thành tiền ${Q('due')}</span><b>2.000.000</b></span></div></div>`,G(F('amt','Thanh toán lần này',o.empty?'':'2.000.000','r'),F('method','Hình thức thanh toán',o.empty?'':o.two?'CK BIDV · 1.500.000':'CK BIDV · 2.000.000','rd'),...(o.two?[F('method2','Hình thức thứ hai','Tiền mặt · 500.000','rd')]:[]),F('pnote','Ghi chú','','w')),`<div class="bar">${o.saved?B('draft','Tạo hoá đơn nháp trên meInvoice','g2'):''}<span style="flex:1"></span>${o.lk?'<button type="button" class="b off">Lưu</button>':B('psv2','Lưu')}</div>`),money({paid:o.saved||o.lk}));
+const inv=(o={})=>shell('Tài chính',o.kt?'MISA meInvoice':'Hóa đơn điện tử meInvoice',card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Hoá đơn nháp</span><span class="tag o">Chưa phát hành</span></div>`,G(F('iname','Người mua','Khách mẫu A'),F('mkh','Mã khách','MKH000123'),F('iaddr','Địa chỉ','12 Hoàng Văn Thụ, tổ 5, phường, tỉnh','w'),F('ipay','Hình thức thanh toán','CK BIDV'),F('kct','Thuế suất','KCT'),F('itot','Tổng tiền','2.000.000')),`<div class="bar end">${o.kt?B('issue','Phát hành hoá đơn'):''}</div>`));
+const refund=()=>prof(4,card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Hoàn tiền / Hủy dịch vụ</span></div>`,G(RA('Loại','rk',[['r0','Hoàn tiền'],['r1','Hủy dịch vụ']],'Hoàn tiền'),F('rsvc','Dịch vụ','Trám răng composite, răng 36','rd'),F('ramt','Số tiền hoàn','450.000','r'),F('rwhy','Lý do','Khách đổi ý, chưa thực hiện','rw')),`<div class="bar end">${B('rsave2','Lưu')}</div>`),{a:'450.000',b:'450.000',c:'0'});
+const cash=(o={})=>shell('Tài chính','Phiếu thu chi',card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Phiếu chi mẫu</span><span class="tag o">${o.kt?'Chờ duyệt':'Nháp'}</span></div>`,G(F('ck1','Khoản mục','Văn phòng phẩm','rd'),F('ck2','Số tiền','350.000','r'),F('ck3','Nội dung','Mua giấy in, mực in','w')),`<div class="drop" data-t="cfile">hoa-don-mau.jpg<small>Chứng từ đính kèm</small></div>`,`<div class="bar end">${o.kt?B('deny','Từ chối','')+B('okc','Duyệt'):B('cdraft','Lưu nháp','')+B('csend','Gửi duyệt')}</div>`));
+const labP=()=>prof(8,card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Đơn Labo</span>${B('lab','Tạo phiếu Labo')}</div><div class="rows"><div class="row"><span>Chưa có đơn nào</span></div></div>`));
+const lab=(st,o={})=>shell('Labo','Đơn Labo',card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Đơn Labo mẫu</span><span class="tag o">${st}</span></div>`,o.form?G(F('l1','Sản phẩm','Răng sứ, răng 36','rd'),F('l2','Màu răng','A2','d'))+`<div class="drop" data-t="limg">anh-mau-rang.jpg<small>Cần ít nhất một ảnh mẫu răng</small></div>`+G(RA('Yêu cầu thử sườn','ltry',[['ly','Có'],['ln','Không']],'Có')):G(F('l1','Sản phẩm','Răng sứ, răng 36'),F('lres',o.l||'Ghi chú',o.v||'','w')),`<div class="bar end">${o.b||''}</div>`));
+const mat=()=>shell('Lịch hẹn','Chuẩn bị vật tư',card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Danh sách chuẩn bị vật tư</span><span class="in dd" data-t="mday">Hôm nay</span></div><div class="rows">${[['Mũi khoan mẫu','Cần 12 · Đã chuẩn bị 12','0',0],['Găng tay mẫu','Cần 40 · Đã chuẩn bị 25','15',1]].map(r=>`<div class="row"><span>${r[0]}<br><small>${r[1]}</small></span><span ${r[3]?'data-t="short"':''} class="f"><span class="lb" style="margin:0">Còn thiếu ${r[3]?Q('short'):''}</span><b>${r[2]}</b></span>${r[3]?B('mout','Tạo phiếu xuất'):''}</div>`).join('')}</div>`));
+const stock=(t,rows,b)=>shell('Kho',t,card(`<div class="mh">${t}</div>`,G(...rows),`<div class="bar end">${b}</div>`));
+const remind=(o={})=>shell('Lịch hẹn','Nhắc lịch hẹn',card(`<div class="bar" style="margin:0"><span class="mh" style="flex:1">Lịch hẹn ngày mai</span><span class="in dd" data-t="rday">Ngày mai</span></div><div class="rows"><div class="row"><span>Khách mẫu A<br><small>0900 000 555 · 09:00 · Điều trị</small></span>${o.menu?`<div class="menu" style="margin:0;flex:1 1 170px"><em>Trạng thái lịch</em><button type="button" data-t="to-da">Đã xác nhận</button><button type="button" data-t="to-huy">Khách huỷ</button></div>`:B('call','Gọi khách','g2')}${CK('called','Đã gọi',o.menu)}</div><div class="row"><span>Khách mẫu B<br><small>0900 000 556 · 10:30 · Tư vấn</small></span></div></div>`));
+const care=()=>shell('Lịch hẹn','Chăm sóc khách hàng',card(`<div class="mh">Khách cần chăm sóc</div><div class="rows"><div class="row"><span>Khách mẫu A<br><small>0900 000 555 · Nhổ răng khôn, hôm qua</small></span><span class="tag">Đã ra về</span></div></div>`,G(F('cres','Kết quả cuộc gọi','Hết sưng, ăn uống bình thường','w'))));
+const acct=(p)=>shell('Quản lý nhân sự',p?'Tài khoản':'Hồ sơ nhân sự',card(`<div class="mh">${p?'Tạo tài khoản':'Tạo hồ sơ nhân sự'}</div>`,p?G(F('user','Tên đăng nhập','nhanvien.mau','r'),F('arole','Vai trò','Lễ tân','rd'),F('brole','Chi nhánh','NKTA Cơ sở mẫu','d')):G(F('hname','Họ và tên','Nhân viên mẫu','r'),F('hphone','Số điện thoại','0900 000 555','r'),F('hpos','Vị trí','Lễ tân','d')),`<div class="bar end">${B('hsave','Lưu')}</div>`));
+const conv=(o={})=>prof(9,card(`<div class="mh">Tạo lịch sử điều trị</div>`,G(F('v1','Dịch vụ','Chỉnh nha mắc cài','rd'),F('v2','Vị trí răng','Hàm trên','d'),F('v3','Đơn giá','30.000.000','r'),F('paid','Đã thanh toán','12.000.000','r'),F('vm','Hình thức thanh toán','Tiền mặt · 5.000.000','rd'),...(o.two?[F('vm2','Hình thức thứ hai','CK BIDV · 7.000.000','rd')]:[]),F('vdoc','Bác sĩ phụ trách',o.doc?'Gõ “BS mẫu” để tìm':'BS mẫu','rd'),F('vnext','Ngày hẹn kế tiếp, nội dung','30/01/2027, chỉnh nha tháng','w')),`<div class="bar">${B('vadd','+ Thêm dòng','')}<span style="flex:1"></span>${B('imp','Xem trước & Nhập vào hệ thống')}</div>`),{a:'30.000.000',b:'12.000.000',c:'18.000.000'});
+/* ---------- 16 kịch bản. Mỗi bước: [vai trò, việc làm, giải thích, cảnh báo, màn hình, chỗ cần bấm] ---------- */
+const X=C({x:'<small>Đang chờ phim</small>'}),CN='Chỉnh nha tháng';
+const KB=[
+{g:'Khám và điều trị',t:'Khách mới, khám lần đầu',d:'Từ lúc khách đọc số điện thoại ở quầy đến lúc ra về. Đây là luồng gốc, các kịch bản khác đều dựa vào nó.',
+ l:[['Tạo khách hàng','02-ho-so-benh-an/tao-khach-hang-moi/'],['Tạo lịch hẹn','01-lich-hen/tao-lich-hen-moi/'],['Phiếu khám','03-kham-va-dieu-tri/tao-phieu-kham/'],['Kế hoạch điều trị','03-kham-va-dieu-tri/lap-ke-hoach-dieu-tri/'],['Kê toa','02-ho-so-benh-an/ke-toa-thuoc-cho-benh-nhan/']],
+ s:[
+ ['LT','Tìm khách theo số điện thoại','Gõ số điện thoại vào ô Tìm kiếm. Không ra kết quả thì thử thêm họ tên.','Luôn tìm trước khi tạo mới, để một người không có hai hồ sơ.',()=>find(0),'search'],
+ ['LT','Không thấy hồ sơ thì tạo khách hàng mới','Bấm Tạo khách hàng mới để mở biểu mẫu.','',()=>find(0),'newc'],
+ ['LT','Nhập đủ các ô có dấu sao, rồi lưu','Họ tên, số điện thoại, ngày sinh, địa chỉ, chi nhánh. Ô Địa chỉ chỉ ghi số nhà, tên đường, tổ hoặc thôn; phường và tỉnh chọn ở ô riêng.','Ghi cả phường, tỉnh vào ô Địa chỉ thì địa chỉ trên hoá đơn bị lặp.',()=>cust(0),'addr'],
+ ['LT','Trẻ nhỏ: thêm cân nặng và người giám hộ','Áp dụng cho trẻ từ 72 tháng tuổi trở xuống. Cân nặng ở tab Thông tin chung, người giám hộ ở tab Bổ sung. Khách người lớn thì bỏ qua bước này.','Thiếu một trong hai thì không lưu được hồ sơ.',()=>cust(1,{kid:1}),'guard'],
+ ['LT','Đặt lịch loại Tư vấn','Chọn bác sĩ, giờ và thời lượng. Không cần chọn phụ tá.','',()=>appt(),'save'],
+ ['LT','Khách đã ngồi chờ thì chuyển thẻ sang Đang chờ','Lúc này phần mềm sinh mã khách hàng, và bác sĩ nhìn thấy khách đã tới.','',()=>K([['chua',C({to:['da','cho','huy','kd']})],['cho'],['kham']]),'to-cho'],
+ ['BS DD','Chuyển thẻ sang Đang khám','Bấm ngay trên thẻ lịch hẹn. Phần mềm mở đúng hồ sơ của khách.','Đừng tự vào hồ sơ tạo phiếu khám riêng. Làm vậy phần mềm sinh thêm một lịch trùng.',()=>K([['cho',C({to:['kham','xq','xong','huy']})],['kham'],['xq']]),'to-kham'],
+ ['BS','Tạo phiếu khám và nhập nội dung khám','Lý do khám, bệnh sử, tiền sử, đủ dấu hiệu sinh tồn, khám chuyên khoa. Có thể chọn mẫu phiếu khám để điền nhanh.','Không thấy nút Thêm phiếu khám nghĩa là tài khoản không có quyền. Dùng tài khoản bác sĩ.',()=>exam(),'vit'],
+ ['BS','Chọn có hay không chụp X-Quang','Cần chụp thì chọn Có và chuyển khách sang X-Quang, làm tiếp KB2. Không chụp thì chọn Không và ghi lý do.','',()=>examX(0),'xno'],
+ ['BS','Bấm Lưu & Thêm Kế Hoạch Điều Trị','Phiếu khám được lưu và màn hình kế hoạch điều trị mở ra luôn.','',()=>examX(0),'eplan'],
+ ['BS','Chọn dịch vụ, rồi Chốt dịch vụ khi khách đồng ý','Chọn dịch vụ, vị trí răng, giảm giá, VAT. Khách chưa quyết thì để Chưa chốt và chuyển sang KB7.','Kiểm tra kỹ giảm giá trước khi chốt.',()=>plan(),'lock'],
+ ['BS DD','Làm ngay trong ngày thì ghi buổi điều trị','Vào tab Điều trị, chọn dịch vụ vừa chốt, ghi người làm và nội dung. Cách ghi chi tiết ở KB3.','',()=>treat(),'tsave'],
+ ['BS','Kê toa nếu có','Mở Toa thuốc trong kế hoạch điều trị, chọn thuốc và cách dùng.','Phải có chẩn đoán mới lưu được toa.',()=>rx(),'rsave'],
+ ['BS DD','Chuyển thẻ sang Hoàn thành khám','Lễ tân thấy thẻ ở cột này là biết khách ra quầy thanh toán.','Đã sang Hoàn thành khám thì không quay lại được, chỉ bấm khi đã xong hẳn.',()=>K([['kham',C({to:['xq','xong','ve']})],['xong'],['ve']]),'to-xong'],
+ ['LT','Thu tiền và in giấy tờ','In hồ sơ điều trị, đơn thuốc, hoá đơn. Cách thu tiền chi tiết ở KB8.','',()=>payList(),'newpay'],
+ ['LT','Chuyển thẻ sang Đã ra về','Ca khám kết thúc. CSKH thấy khách trong danh sách chăm sóc.','',()=>K([['xong',C({to:['ve']})],['ve']]),'to-ve']]},
+{g:'Khám và điều trị',t:'Chụp X-Quang giữa buổi khám',d:'Khách rời ghế đi chụp phim rồi quay lại, phiếu khám vẫn là một.',l:[['Phiếu khám','03-kham-va-dieu-tri/tao-phieu-kham/'],['Hình ảnh bệnh án','02-ho-so-benh-an/quan-ly-hinh-anh-benh-an/']],
+ n:'Ảnh chỉ tải được từ phiếu khám. Tab Hình ảnh dùng để xem và xếp vào thư mục.',s:[
+ ['BS','Lưu phần đã nhập trong phiếu khám','Chọn Có ở mục X-Quang, chọn loại phim, rồi bấm Lưu.','',()=>examX(1),'esave'],
+ ['BS','Chuyển thẻ sang X-Quang','Thẻ của khách nhảy sang cột X-Quang, phòng chụp nhìn thấy ngay.','',()=>K([['kham',C({to:['xq','xong','ve']})],['xq'],['xong']]),'to-xq'],
+ ['XQ','Chụp và tải phim vào phiếu khám đang chờ','Nhận khách ở cột X-Quang, mở đúng phiếu khám, kéo thả phim vào ô tải lên.','Mỗi phiếu tối đa 10 tệp, mỗi tệp 20 MB.',()=>examX(1,1),'up'],
+ ['XQ','Chuyển thẻ về Đang khám','Bác sĩ thấy thẻ quay lại là biết đã có phim.','',()=>K([['xq',C({to:['kham','xong']})],['kham'],['xong']]),'to-kham'],
+ ['BS','Mở lại phiếu đang thu gọn và làm tiếp','Phiếu nằm ở cuối màn hình.','Không tạo phiếu khám mới.',()=>examMin(),'mini']]},
+{g:'Khám và điều trị',t:'Tái khám, chỉnh nha hằng tháng',d:'Khách đã có dịch vụ được chốt trên phần mềm và quay lại làm tiếp.',l:[['Ghi buổi điều trị','03-kham-va-dieu-tri/ghi-nhan-buoi-dieu-tri/'],['Hẹn buổi kế tiếp','03-kham-va-dieu-tri/tao-lich-hen-ke-tiep-khi-dieu-tri/']],s:[
+ ['LT','Đặt lịch loại Điều trị, chọn dịch vụ đang làm','Tên dịch vụ có kèm vị trí răng để phân biệt.','Danh sách dịch vụ trống nghĩa là khách chưa có dịch vụ trên phần mềm mới. Khách cũ làm KB4.',()=>appt({dt:1}),'svc'],
+ ['LT','Khách tới, chuyển sang Đang chờ','','',()=>K([['da',C({s:CN,to:['cho','huy','kd']})],['cho'],['kham']]),'to-cho'],
+ ['BS DD','Nhận khách, chuyển sang Đang khám','Người nhận khách tại ghế là người bấm.','',()=>K([['cho',C({s:CN,to:['kham','xq','xong','huy']})],['kham'],['xong']]),'to-kham'],
+ ['BS DD','Ghi buổi điều trị, đúng người ở ô Hỗ trợ 1','Vào tab Điều trị, chọn dịch vụ đã chốt, ghi người thực hiện, bước điều trị theo răng hoặc hàm, nội dung.','Ô Hỗ trợ 1 ghi bác sĩ trực tiếp làm. Đây là căn cứ tính hoa hồng.',()=>treat({cn:1}),'sup1'],
+ ['BS DD','Chọn ngày và nội dung buổi kế tiếp, rồi lưu','Lưu một lần là có cả buổi điều trị và lịch mới.','Chỉnh nha hằng tháng không tick Hoàn thành điều trị. Tick là đóng hẳn dịch vụ.',()=>treat({cn:1}),'next'],
+ ['BS DD','Chuyển sang Hoàn thành khám','','',()=>K([['kham',C({s:CN,to:['xq','xong','ve']})],['xong'],['ve']]),'to-xong'],
+ ['LT','Thu tiền kỳ này rồi cho khách ra về','Thu theo KB8, sau đó chuyển thẻ sang Đã ra về.','',()=>K([['xong',C({s:CN,to:['ve']})],['ve']]),'to-ve']]},
+{g:'Khám và điều trị',t:'Khách cũ từ i-Dental',d:'Khách còn công nợ hoặc đang điều trị dở phải chuyển dữ liệu một lần, trước khi thu tiền trên phần mềm mới. Khách cũ đã hết công nợ thì làm như KB1 nhưng dùng hồ sơ có sẵn.',l:[],s:[
+ ['LT','Tìm khách và mở hồ sơ có sẵn','','Không tạo hồ sơ mới cho khách cũ.',()=>find(1),'hit'],
+ ['LT','Đối chiếu mã khách hàng với i-Dental','Lệch thì sửa mã ở màn hình sửa khách hàng, theo số cũ trên i-Dental và giấy tờ.','',()=>cust(0,{code:1}),'code'],
+ ['LT','Mở tab Chuyển đổi dữ liệu cũ và nhập','Dịch vụ, nội dung điều trị, số đã thanh toán, lịch sắp tới.','',()=>conv(),'tab9'],
+ ['LT','Nhập đủ từng hình thức thanh toán cũ','Khách từng trả nhiều lần bằng nhiều cách thì mỗi cách một dòng với số tiền riêng.','',()=>conv({two:1}),'vm2'],
+ ['LT','Gõ tên để chọn đúng bác sĩ','Ô này hiện cả người của phòng khác.','',()=>conv({two:1,doc:1}),'vdoc'],
+ ['LT','Nhờ người thứ hai đối chiếu, rồi mới nhập','Người thứ hai so từng số với i-Dental trước khi rời hồ sơ.','Đã phát sinh công nợ hoặc hoàn tiền thì không xoá bản chuyển đổi được nữa.',()=>conv({two:1}),'imp'],
+ ['LT','Từ lần sau, đặt lịch loại Điều trị','Khách đã có dịch vụ trên phần mềm, làm như KB3.','',()=>appt({dt:1}),'ty1']]},
+{g:'Khám và điều trị',t:'Khách vãng lai, đến không hẹn',d:'Khách bước vào quầy mà chưa có lịch. Thẻ của khách vãng lai có chấm cam.',l:[['Tạo lịch hẹn','01-lich-hen/tao-lich-hen-moi/']],s:[
+ ['LT','Tìm hồ sơ, chưa có thì Tạo Nhanh Hồ Sơ','Chỉ cần họ tên và số điện thoại để khách không phải chờ.','',()=>find(0),'quick'],
+ ['LT','Lưu, nhớ bổ sung đủ thông tin trước khi khách về','Ngày sinh, địa chỉ, phường và tỉnh vẫn cần cho hồ sơ và hoá đơn.','',()=>quick(),'save'],
+ ['LT','Đặt lịch giờ hiện tại','Chưa biết bác sĩ nào nhận thì chọn Phòng Khám.','',()=>appt({doc:'Phòng Khám'}),'doc'],
+ ['LT','Gắn bác sĩ, rồi khách mới vào ghế được','Chuyển Đang chờ trước. Khi có bác sĩ nhận, đổi Phòng Khám thành tên bác sĩ.','Thiếu bác sĩ thì không chuyển sang Đang khám được.',()=>appt({edit:1,doc:'BS mẫu',st:'Đang chờ'}),'doc'],
+ ['BS DD','Chuyển Đang khám và làm tiếp','Khách mới làm như KB1, khách đang điều trị làm như KB3.','',()=>K([['cho',C({wi:1,n:'Khách mẫu C',to:['kham','xq','xong','huy']})],['kham'],['xq']]),'to-kham']]},
+{g:'Khám và điều trị',sit:1,t:'Đổi giờ, đến trễ, huỷ, không đến',d:'Năm tình huống khi lịch không diễn ra như đã hẹn. Chọn tình huống đang gặp.',l:[['Cập nhật lịch','01-lich-hen/cap-nhat-lich-hen/'],['Trùng lịch','01-lich-hen/xu-ly-trung-lich-va-ho-tro-dat-lich/'],['Chậm giờ','01-lich-hen/xu-ly-cham-gio-va-vuot-thoi-gian/']],s:[
+ ['LT','Khách xin đổi giờ: sửa lịch cũ','Mở lịch đang có, đổi ngày hoặc giờ. Bị trùng thì bấm Hỗ trợ đặt lịch để tìm giờ trống.','Không tạo lịch mới.',()=>appt({edit:1,time:'14:00',date:'Ngày mai'}),'find'],
+ ['LT','Ca trước kéo dài: bấm Delay trên thẻ khách sau','Chọn 15 đến 120 phút, rồi báo khách.','',()=>K([['cho',C({n:'Khách mẫu B',h:'09:30',x:`<div class="bar">${B('delay','Delay 15 phút','g2')}</div>`})],['kham',C({x:'<small>Đã quá giờ dự kiến</small>'})]]),'delay'],
+ ['LT','Khách báo huỷ: chuyển Khách huỷ, ghi lý do','','Bắt buộc ghi lý do.',()=>appt({edit:1,st:'Khách huỷ',why:'Khách bận, xin hẹn lại sau'}),'reason'],
+ ['LT','Hết giờ khách không tới: chuyển Không đến','Báo CSKH gọi lại.','',()=>K([['da',C({to:['cho','huy','kd']})],['huy'],['kd']]),'to-kd'],
+ ['LT','Đổi bác sĩ: đổi một nơi là đủ','Đổi ở lịch hẹn hoặc ở phiếu khám, nơi còn lại tự đổi theo.','',()=>appt({edit:1,doc:'BS mẫu 2'}),'doc']]},
+{g:'Khám và điều trị',t:'Khách chỉ tư vấn, chưa làm',d:'Vẫn ghi đủ để CSKH gọi lại và lần sau không phải khám lại từ đầu.',l:[['Kế hoạch điều trị','03-kham-va-dieu-tri/lap-ke-hoach-dieu-tri/']],s:[
+ ['BS','Tạo phiếu khám và kế hoạch, để Chưa chốt','Dịch vụ chưa chốt không vào báo cáo doanh thu.','',()=>plan(),'psave'],
+ ['BS','Chuyển sang Hoàn thành khám','','',()=>K([['kham',C({to:['xq','xong','ve']})],['xong'],['ve']]),'to-xong'],
+ ['LT','Chuyển sang Đã ra về','','',()=>K([['xong',C({to:['ve']})],['ve']]),'to-ve'],
+ ['CS','Gọi lại theo danh sách Chăm sóc khách hàng','Ghi khách đang cân nhắc điều gì để lần gọi sau nói tiếp.','',()=>care(),'cres'],
+ ['BS','Khách quay lại đồng ý: mở kế hoạch cũ và chốt','Sau đó làm tiếp như KB3.','Không lập kế hoạch mới cho cùng một dịch vụ.',()=>plan(),'lock']]},
+{g:'Thanh toán và hoá đơn',t:'Thu tiền sau khám',d:'Khách trả góp hoặc chỉnh nha hằng tháng chỉ thu đúng kỳ này, phần còn lại nằm ở Công nợ.',l:[['Thanh toán trong hồ sơ','05-tai-chinh-va-thanh-toan/thanh-toan-trong-ho-so-khach-hang/'],['Đối chiếu số liệu','05-tai-chinh-va-thanh-toan/doi-chieu-so-lieu-va-lich-su-thanh-toan/']],
+ n:'Khách không khám hôm đó vẫn thu tiền được, vào thẳng hồ sơ và làm từ bước 1. Ngày thanh toán luôn là ngày bấm lưu, không lùi ngày được.',s:[
+ ['LT','Kiểm tra chi nhánh, mở tab Thanh toán','Chi nhánh nằm ở góc trên bên phải.','',()=>payList(),'newpay'],
+ ['LT','Đọc số phải thu ở cột Thành tiền','Số này đã gồm giảm giá và VAT.','',()=>pay({empty:1}),'due'],
+ ['LT','Sai giảm giá thì sửa trước khi thu','','Dịch vụ đã có giao dịch thì không sửa chiết khấu được nữa.',()=>pay({empty:1}),'disc'],
+ ['LT','Nhận đủ tiền rồi mới nhập số tiền','Đếm tiền mặt hoặc chờ báo có tài khoản. Chọn đúng hình thức theo ngân hàng.','',()=>pay(),'method'],
+ ['LT','Khách trả hai cách thì thêm hai hình thức','Tổng hai dòng phải bằng số thu.','',()=>pay({two:1}),'method2'],
+ ['LT','Lưu phiếu và in cho khách','','',()=>payList({paid:1}),'prn'],
+ ['LT','Đọc lại ô Công nợ trên đầu hồ sơ','Khách trả hết thì Công nợ bằng 0. Trả góp thì đọc số còn lại cho khách.','',()=>payList({paid:1}),'debt']]},
+{g:'Thanh toán và hoá đơn',t:'Tạo hoá đơn nháp sang MISA',d:'Đẩy phiếu thanh toán sang meInvoice để kế toán phát hành.',l:[],
+ n:'Hai trường hợp không tạo hoá đơn nháp từ phần mềm. Một là khoản đã thu và đã lên MISA từ trước, giờ chỉ nhập lại cho khớp công nợ; tạo thêm sẽ trùng doanh thu. Hai là chỉnh nha hằng tháng, implant và dịch vụ trả nhiều lần; kế toán cần nội dung “thanh toán lần 1, 2, 3” nên cơ sở HCM đang xuất trực tiếp trên MISA (tình trạng ngày 19/11).',s:[
+ ['LT','Lưu phiếu thanh toán, kiểm tra kỹ số tiền','','Tạo hoá đơn nháp rồi thì phiếu thanh toán bị khoá sửa.',()=>pay(),'psv2'],
+ ['LT','Bấm Tạo hoá đơn nháp trên meInvoice','Nút nằm trong chi tiết phiếu. Quên lúc thu tiền thì mở lại phiếu và bấm sau.','',()=>pay({saved:1}),'draft'],
+ ['LT','Đọc lại bản nháp','Họ tên, địa chỉ, mã khách, hình thức thanh toán, thuế.','Dịch vụ không chịu thuế để KCT, không để 0%.',()=>inv(),'kct'],
+ ['KT','Đối chiếu bản nháp trên MISA rồi phát hành','','',()=>inv({kt:1}),'issue']]},
+{g:'Thanh toán và hoá đơn',sit:1,t:'Thu nhầm số tiền hoặc hình thức',d:'Cách sửa tuỳ vào phiếu đã tạo hoá đơn nháp hay chưa. Mọi lần sửa đều nằm trong nhật ký thao tác.',l:[['In, sửa và xoá phiếu','05-tai-chinh-va-thanh-toan/in-sua-va-xoa-phieu-thanh-toan/']],n:'Phần sửa số tiền được thêm từ 05/11, tài liệu của Hilab chưa cập nhật.',s:[
+ ['LT','Chưa tạo hoá đơn nháp: mở phiếu và sửa','Sửa được số tiền, hình thức, ghi chú. Sửa xong in lại cho khách.','',()=>payList({paid:1}),'view'],
+ ['LT','Đã tạo hoá đơn nháp: báo kế toán','Kế toán xử lý bản nháp trước.','Phiếu đã khoá, chỉ còn sửa được ghi chú.',()=>pay({lk:1}),'pnote'],
+ ['LT','Nhầm khách: xoá phiếu nếu có quyền','Công nợ được trả lại như trước khi thu.','Phiếu đã xoá không khôi phục được.',()=>payList({paid:1}),'del']]},
+{g:'Thanh toán và hoá đơn',t:'Huỷ dịch vụ và hoàn tiền',d:'Khách đổi ý sau khi đã chốt hoặc đã trả tiền.',l:[],s:[
+ ['BS','Xác nhận dịch vụ dừng và phần đã làm','Xem lại các buổi đã ghi ở tab Điều trị.','',()=>treat(),'tsv'],
+ ['QL','Duyệt số tiền hoàn','Lễ tân báo số tiền dự kiến và lý do, chờ quản lý đồng ý rồi mới nhập.','Ai duyệt hoàn tiền là đề xuất, chưa phải quy định chính thức.',()=>refund(),'ramt'],
+ ['LT','Nhập Hoàn tiền hoặc Hủy dịch vụ, ghi lý do','Mục này nằm trong tab Thanh toán.','',()=>refund(),'rwhy'],
+ ['KT','Lập hoá đơn điều chỉnh hoặc thay thế','Chỉ cần khi đã xuất hoá đơn cho khoản này.','',()=>inv({kt:1}),'issue'],
+ ['LT','Kiểm tra lại Công nợ trên đầu hồ sơ','','',()=>refund(),'debt']]},
+{g:'Thanh toán và hoá đơn',t:'Thu chi ngoài khám bệnh',d:'Mua đồ dùng, chi phí lặt vặt, khoản thu không gắn với ca khám.',l:[['Tạo phiếu','05-tai-chinh-va-thanh-toan/tao-phieu-thu-hoac-chi/'],['Duyệt phiếu','05-tai-chinh-va-thanh-toan/duyet-sua-va-xoa-phieu-thu-chi/']],s:[
+ ['LT','Lập phiếu, chọn khoản mục, đính kèm chứng từ','','',()=>cash(),'cfile'],
+ ['LT','Lưu nháp, xem lại rồi gửi duyệt','','',()=>cash(),'csend'],
+ ['KT QL','Duyệt, hoặc từ chối kèm lý do','','Phiếu đã duyệt bị khoá.',()=>cash({kt:1}),'okc']]},
+{g:'Labo, vật tư, CSKH, nhân sự',t:'Đặt răng sứ, hàm, khay ở labo',d:'Đơn đi từ hồ sơ khách sang labo rồi quay lại để thử và gắn.',l:[['Quy trình đơn Labo','07-labo/quy-trinh-va-trang-thai-don-labo/']],n:'Chỉ huỷ được đơn khi chưa vào sản xuất. Vật liệu gửi kèm chỉ trừ kho khi có phiếu xuất Labo được duyệt.',s:[
+ ['BS','Mở tab Labo, bấm Tạo phiếu Labo','','Bấm là sinh ngay một đơn nháp, nên không bấm thử trên trang thật.',()=>labP(),'lab'],
+ ['BS','Điền sản phẩm, tải ảnh mẫu răng, bấm Đặt đơn','Cần ít nhất một ảnh, và chọn có hoặc không yêu cầu thử sườn.','',()=>lab('Nháp',{form:1,b:B('lsend','Đặt đơn')}),'lsend'],
+ ['LB','Xác nhận nhận đủ thì mới sản xuất','Nhận thiếu thì đơn về Bổ sung thông tin, phòng khám bổ sung rồi đặt lại.','',()=>lab('Chờ nhận',{b:B('lmiss','Bổ sung thông tin','')+B('lok','Xác nhận nhận đủ')}),'lok'],
+ ['BS','Đơn có thử sườn: ghi kết quả thử','Đạt thì Labo làm tiếp, chưa đạt thì làm lại.','',()=>lab('Thử sườn',{l:'Kết quả thử sườn',v:'Khít sát, đúng khớp cắn',b:B('lsv','Lưu kết quả')}),'lres'],
+ ['BS','Hàng về: thử thành phẩm, đạt thì Hoàn thành','Ghi kết quả thử trước khi bấm.','',()=>lab('Thử thành phẩm',{l:'Kết quả thử',v:'Màu và hình dáng đạt',b:B('ldone','Hoàn thành')}),'ldone'],
+ ['LT','Hẹn khách tới gắn','Đặt lịch loại Điều trị.','',()=>appt({dt:1,date:'Chọn ngày'}),'save']]},
+{g:'Labo, vật tư, CSKH, nhân sự',t:'Vật tư cho ca điều trị',d:'Chuẩn bị trước ca, xin thêm giữa ca, trả lại sau ca.',l:[['Chuẩn bị vật tư','01-lich-hen/chuan-bi-vat-tu-cho-lich-hen/'],['Yêu cầu thêm vật tư','03-kham-va-dieu-tri/yeu-cau-them-vat-tu-khi-dieu-tri/'],['Chốt kho','06-kho-va-vat-tu/chot-kho-va-kiem-ke/']],s:[
+ ['DD','Mở Lịch hẹn, mục Vật tư, xem cột Còn thiếu','Chọn ngày cần chuẩn bị trước.','',()=>mat(),'short'],
+ ['DD','Bấm Tạo phiếu xuất','Kiểm tra kho, lô, số lượng.','Phiếu được duyệt thì cột Đã chuẩn bị mới tăng.',()=>mat(),'mout'],
+ ['DD BS','Thiếu giữa buổi: bấm Yêu cầu thêm vật tư','Nút nằm trong buổi điều trị. Phiếu xuất mở ở tab mới.','Lưu phiếu xong phải quay lại tab điều trị và bấm Lưu.',()=>treat(),'more'],
+ ['DD','Thừa sau buổi: nhập lại từ chính phiếu xuất đó','Tạo đơn nhập kho từ phiếu xuất đã dùng.','',()=>stock('Phiếu xuất kho mẫu',[F('s1','Vật tư','Găng tay mẫu'),F('s2','Đã xuất','40'),F('s3','Còn thừa','6')],B('sback','Tạo đơn nhập kho')),'sback'],
+ ['DD','Cuối kỳ: kiểm đếm và chốt kho','Lệch thì lập phiếu điều chỉnh.','Chốt kho không tự sửa số tồn.',()=>stock('Chốt kho',[F('s1','Tồn trên phần mềm','100'),F('s4','Đếm thực tế','97'),F('s5','Chênh lệch','3')],B('sadj','Lập phiếu điều chỉnh','')+B('sclose','Chốt kho')),'sadj']]},
+{g:'Labo, vật tư, CSKH, nhân sự',t:'Nhắc lịch và gọi sau điều trị',d:'Gọi khách của ngày mai để giữ lịch, gọi khách đã làm xong để hỏi thăm.',l:[['Nhắc lịch','01-lich-hen/nhac-lich-hen/'],['Chăm sóc khách hàng','01-lich-hen/cham-soc-khach-hang/']],n:'Khách không có trong danh sách chăm sóc thường do lịch chưa được chuyển Hoàn thành khám hoặc Đã ra về.',s:[
+ ['CS','Mở Nhắc lịch hẹn, gọi khách của ngày mai','','',()=>remind(),'call'],
+ ['CS','Khách đồng ý thì chuyển Đã xác nhận','Khách huỷ thì chuyển Khách huỷ và ghi lý do.','Lịch Tư vấn phải tự đánh dấu Đã gọi bằng tay.',()=>remind({menu:1}),'to-da'],
+ ['CS','Mở Chăm sóc khách hàng, gọi và ghi kết quả','Nội dung được lưu khi rời khỏi ô, nên gõ xong hãy bấm ra ngoài.','',()=>care(),'cres']]},
+{g:'Labo, vật tư, CSKH, nhân sự',t:'Nhân viên mới vào làm',d:'Từ hồ sơ nhân sự đến lúc tự tin bấm trên trang thật.',l:[['Tạo tài khoản','08-quan-ly-nhan-su/tao-tai-khoan-cho-nhan-su/']],s:[
+ ['QL','Tạo hồ sơ nhân sự trước','Nhân sự hoặc quản lý chi nhánh làm. Có hồ sơ rồi mới tạo tài khoản.','',()=>acct(0),'hsave'],
+ ['QL','Tạo tài khoản','','Tên đăng nhập không sửa được về sau.',()=>acct(1),'user'],
+ ['QL','Gán vai trò và chi nhánh','','Để trống chi nhánh nghĩa là xem được toàn hệ thống, nên luôn chọn chi nhánh.',()=>acct(1),'brole'],
+ ['QL','Gửi mật khẩu riêng cho từng người','Nhân viên tập các kịch bản của vai trò mình trên trang test trước khi vào trang thật.','Không gửi mật khẩu vào nhóm chat.',()=>acct(1),'hsave']]}
+];
+KB.forEach((k,i)=>{k.n0=i+1;k.r=[...new Set(k.s.flatMap(s=>s[0].split(' ')))]});
+
+const ST={
+ chua:{r:'LT CS',to:['da','cho','huy','kd'],s:'Lịch vừa tạo',d:'CSKH gọi nhắc, hoặc khách đến thẳng quầy thì lễ tân chuyển luôn sang Đang chờ.'},
+ da:{r:'CS',to:['cho','huy','kd'],s:'Khách hẹn sẽ tới',d:'CSKH chuyển sau khi gọi và khách đồng ý.'},
+ cho:{r:'LT',to:['kham','xq','xong','huy'],s:'Khách đã ở phòng khám',d:'Lễ tân chuyển khi khách tới quầy. Phần mềm sinh mã khách hàng lúc này. Cần chụp trước thì chuyển thẳng sang X-Quang được.'},
+ kham:{r:'BS DD',to:['xq','xong','ve'],s:'Khách ở ghế',d:'Bác sĩ hoặc điều dưỡng chuyển khi nhận khách. Phần mềm mở đúng hồ sơ để tạo phiếu khám. Chưa gắn bác sĩ thì không chuyển được.'},
+ xq:{r:'BS',to:['kham','xong'],s:'Khách đi chụp phim',d:'Bác sĩ chuyển sang. Chụp xong, X-Quang chuyển trả về Đang khám.'},
+ xong:{r:'BS DD',to:['ve'],s:'Khách ra quầy',d:'Bác sĩ hoặc điều dưỡng chuyển khi đã xong hẳn. Từ đây chỉ đi tiếp tới Đã ra về, không quay lại được.'},
+ ve:{r:'LT',to:[],s:'Ca đã đóng',d:'Lễ tân chuyển sau khi thu tiền và in giấy tờ. CSKH thấy khách trong danh sách chăm sóc.'},
+ huy:{r:'LT CS',to:[],s:'Khách báo huỷ',d:'Bắt buộc ghi lý do.'},
+ kd:{r:'LT',to:[],s:'Hết giờ không tới',d:'Lễ tân chuyển, rồi báo CSKH gọi lại.'}};
+const CL=[['Đầu ngày',[['LT','Đăng nhập đúng tài khoản, đúng chi nhánh, mở lịch hẹn dạng Kanban của hôm nay'],['LT','Xem lịch chưa xác nhận, báo CSKH gọi nốt'],['DD','Xem mục Vật tư của hôm nay, xuất phần còn thiếu'],['BS','Xem lịch của mình và đơn Labo hẹn trả hôm nay']]],
+['Cuối ngày',[['LT','Không còn thẻ nào ở Đang chờ, Đang khám, X-Quang, Hoàn thành khám. Tất cả về Đã ra về, Khách huỷ hoặc Không đến'],['LT','Mọi khách đã trả tiền đều có phiếu thanh toán'],['BS','Mọi khách đã làm đều có buổi điều trị, đúng người ở ô Hỗ trợ 1'],['LT KT','Tổng tiền mặt, chuyển khoản, quẹt thẻ khớp phiếu trên phần mềm'],['KT','Số hoá đơn nháp trên MISA khớp số phiếu cần xuất, không có bản lạ'],['QL','Xem báo cáo doanh thu ngày, gom lỗi gửi nhóm hỗ trợ một lần']]]];
+const ER=[
+['Không vào được trang','Nhà cung cấp tên miền lỗi, đã gặp ngày 29/09 và 25/12.','Báo IT. Ghi giấy tên, giờ, dịch vụ, số tiền; vào lại được thì nhập bù trong ngày.'],
+['Một khách có hai lịch cùng ngày','Bác sĩ vào hồ sơ tạo phiếu khám riêng, không đi từ thẻ lịch.','Huỷ lịch thừa, ghi lý do. Lần sau chuyển Đang khám từ thẻ lịch.','kb1-7'],
+['Tab Điều trị không thấy dịch vụ','Dịch vụ chưa chốt.','Về Kế hoạch điều trị, bấm Chốt dịch vụ.','kb1-11'],
+['Đặt lịch Điều trị, danh sách dịch vụ trống','Khách chưa có dịch vụ trên phần mềm mới.','Khách cũ làm KB4. Khách mới đặt loại Tư vấn.','kb4'],
+['Không có nút Thêm phiếu khám','Tài khoản không có quyền.','Dùng tài khoản bác sĩ.','kb1-8'],
+['Được cấp quyền rồi vẫn không thấy','Trang đang giữ quyền cũ.','Tải lại trang hoặc đăng nhập lại.'],
+['Không lưu được hồ sơ trẻ nhỏ','Thiếu cân nặng hoặc người giám hộ.','Bổ sung cân nặng ở tab Thông tin chung và người giám hộ ở tab Bổ sung.','kb1-4'],
+['Tìm dịch vụ không ra','Ô tìm kiếm cần gõ đúng thứ tự chữ.','Gõ một cụm liền nhau trong tên dịch vụ.'],
+['Mã khách trên MISA không khớp','Mã trên phần mềm khác số i-Dental.','Sửa mã khách và mã MISA ở màn hình sửa khách hàng.','kb4-2'],
+['Hoá đơn có VAT dù dịch vụ không VAT','Chưa thấy Hilab trả lời trong nhóm.','Dừng phát hành, báo kế toán và gửi mã phiếu vào nhóm.','kb9-3'],
+['Trả hết tiền mà vẫn còn công nợ','Giá trị toa thuốc tính vào công nợ nhưng chưa phân bổ được khi thanh toán.','Đối chiếu tab Toa thuốc trước khi báo lỗi.','kb8-7'],
+['Nhập nhầm buổi điều trị','','Dùng chức năng xoá lịch sử điều trị, có từ 02/11. Không thấy nút thì báo quản lý.']];
+const RULES=[['Kiểm tra chi nhánh trước khi nhập','Xem ở góc trên bên phải. Nhập nhầm chi nhánh làm sai lịch, doanh thu và kho.'],['Tìm khách trước, tạo mới sau','Tìm bằng số điện thoại rồi mới đến họ tên, để không sinh hai hồ sơ cho một người.'],['Đi từ thẻ lịch hẹn','Bác sĩ chuyển trạng thái trên thẻ rồi làm tiếp trong hồ sơ vừa mở ra.'],['Chốt dịch vụ trước','Dịch vụ phải được chốt thì mới điều trị và thanh toán được.'],['Mỗi người một tài khoản','Phần mềm lưu nhật ký ai sửa gì, lúc nào.'],['Giữ kín thông tin','Không gửi mật khẩu vào nhóm chat. Ảnh báo lỗi che tên và số điện thoại khách, chỉ ghi mã khách hàng.']];
+
+/* ---------- Trạng thái và lưu trên máy người xem ---------- */
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('nkta-kb-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('nkta-kb-'+k,JSON.stringify(v))}catch{}}};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+let S={role:mem.get('role',''),quiz:false,all:false,st:'chua',trail:['chua'],q:'',f:{cs:'',vt:'Lễ tân',ma:'',buoc:'',bao:'',gap:'Không gấp'}};
+let done=mem.get('done',[]),view='kb',kb=0,step=0;
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const url=u=>u.startsWith('http')?u:HL+u;
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+const swap=h=>{try{history.replaceState(null,'','#'+h)}catch{location.hash=h}};
+const mark=i=>{if(!done.includes(i)){done=[...done,i];mem.set('done',done)}};
+const tick='<svg viewBox="0 0 18 18" role="img" aria-label="Đã xem hết"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- Vẽ phần Kịch bản ---------- */
+const listHTML=()=>{const ks=KB.filter(k=>!S.role||k.r.includes(S.role));return [...new Set(ks.map(k=>k.g))].map(g=>`<section><h3>${g}</h3><ul>${ks.filter(k=>k.g===g).map(k=>`<li><button type="button" class="kb" data-kb="${k.n0}" ${k.n0-1===kb?'aria-current="true"':''}><span>KB${k.n0}</span><span>${k.t}</span>${done.includes(k.n0)?tick:''}</button></li>`).join('')}</ul></section>`).join('')};
+const trackHTML=k=>{const seg=[];k.s.forEach((s,i)=>{const l=seg.at(-1);l&&l.r===s[0]?l.i.push(i):seg.push({r:s[0],i:[i]})});return seg.map(g=>`<div class="seg ${g.i.includes(step)?'on':''}"><span>${rn(g.r)}</span><div class="dots">${g.i.map(i=>`<button type="button" class="dot ${i<step&&!k.sit?'past':''}" data-s="${i}" aria-label="${k.sit?'Tình huống':'Bước'} ${i+1}: ${esc(k.s[i][1])}" ${i===step?'aria-current="step"':''}><i>${i+1}</i></button>`).join('')}</div></div>`).join('')};
+const linkKB=t=>t.replace(/KB(\d+)/g,(m,n)=>+n===kb+1&&view==='kb'?m:`<a href="#kb${n}">${m}</a>`);
+const capHTML=k=>{const s=k.s[step],p=k.s[step-1],last=step===k.s.length-1,w=k.sit?'Tình huống':'Bước',mine=S.role&&s[0].split(' ').includes(S.role);
+ return `<div class="who"><b>${rn(s[0])}</b><span>${w} ${step+1} trên ${k.s.length}</span>${mine?'<span>Việc của bạn</span>':''}</div>${!k.sit&&p&&!p[0].split(' ').some(x=>s[0].includes(x))?`<p class="hand">${rn(p[0])} bàn giao. ${rn(s[0])} làm tiếp từ đây.</p>`:''}<p class="act" id="act">${s[1]}</p>${s[2]?`<p>${linkKB(s[2])}</p>`:''}${s[3]?`<p class="warn">${linkKB(s[3])}</p>`:''}<p class="say" id="say" role="status"></p><div class="go"><button type="button" class="btn" id="prev" ${step?'':'disabled'}>Trước</button><button type="button" class="btn p" id="next">${last?(kb<KB.length-1?'Sang KB'+(kb+2):'Về KB1'):'Tiếp'}</button></div><label class="tog"><input type="checkbox" id="quiz" ${S.quiz?'checked':''}><span>Ẩn gợi ý để tự tìm chỗ bấm</span></label>`};
+const allHTML=k=>`<ol class="all">${k.s.map((s,i)=>`<li><small>${i+1}. ${rn(s[0])}</small><div><button type="button" data-s="${i}">${s[1]}</button>${s[2]?`<p>${linkKB(s[2])}</p>`:''}${s[3]?`<p class="ww">${linkKB(s[3])}</p>`:''}</div></li>`).join('')}</ol>`;
+const kbView=()=>{const k=KB[kb],r=ROLE[S.role];return `<div class="w main kbv"><h2 class="sr">Chọn vai trò</h2><div class="pick roles" role="group" aria-label="Lọc theo vai trò">${[['','Tất cả vai trò'],...Object.entries(ROLE).map(([a,b])=>[a,b[0]])].map(([a,b])=>`<button type="button" class="chip" data-role="${a}" aria-pressed="${S.role===a}">${b}</button>`).join('')}</div>${r?`<div class="rolecard"><p><b>Việc chính của ${r[0]}</b>${r[1]}</p>${r[2]?`<p><b>Không làm</b>${r[2]}</p>`:''}</div>`:''}
+<div class="app"><details class="list" id="list"><summary>Chọn kịch bản khác</summary><div class="cols">${listHTML()}</div></details>
+<article id="play"><h1>KB${k.n0}. ${k.t}</h1><p class="sub">${linkKB(k.d)}</p><div id="stage">${stageHTML(k)}</div>
+<div class="after">${k.n?`<p>${linkKB(k.n)}</p>`:''}<div class="bar" style="margin:0"><button type="button" class="btn" id="all" aria-expanded="${S.all}">${S.all?'Ẩn danh sách bước':k.sit?'Xem cả '+k.s.length+' tình huống':'Xem cả '+k.s.length+' bước'}</button></div>${S.all?allHTML(k):''}${k.l.length?`<div><h3>Xem từng nút bấm trong tài liệu Hilab</h3><div class="links">${k.l.map(l=>`<a href="${url(l[1])}">${l[0]}</a>`).join('')}</div></div>`:'<p>Kịch bản này có video hướng dẫn trong nhóm Zalo hỗ trợ.</p>'}</div></article></div></div>
+<section class="band"><div class="w"><h2>Sáu nguyên tắc cho mọi vai trò</h2><ul class="rules">${RULES.map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('')}</ul>
+<div class="go4"><p>Làm việc thật<br><a href="https://admin.nkta.vn/login">admin.nkta.vn</a></p><p>Tập và thử thao tác<br><a href="https://admin-test.nkta.vn/">admin-test.nkta.vn</a></p><p>Tra cứu từng chức năng<br><a href="${HL}">Tài liệu Hilab</a></p><p>Báo lỗi trên Zalo<br><b>[TADxHilab] Nhóm hỗ trợ sử dụng</b></p></div></div></section>`};
+const stageHTML=k=>`<div class="track">${trackHTML(k)}</div><div class="play"><div><div class="mock" id="mock">${k.s[step][4]()}</div><p class="foot">Màn hình mô phỏng, dữ liệu mẫu. Vị trí nút trên phần mềm thật có thể lệch đôi chút. Bấm dấu <b>?</b> để xem giải thích từng ô.</p></div><div class="cap">${capHTML(k)}</div></div>`;
+const heat=()=>{for(const [a,q] of [['.track','[aria-current]'],['#mock .tabs','.on']]){const o=$(a),c=o?.querySelector(q);if(c)o.scrollLeft=c.getBoundingClientRect().left-o.getBoundingClientRect().left-o.clientWidth/2}
+ const t=KB[kb].s[step][5],e=$(`#mock [data-t="${t}"]`);if(!e){console.error('thiếu đích',kb+1,step+1,t);return}
+ if(!S.quiz){e.classList.add('hotx');if(e.tagName!=='BUTTON'){e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',KB[kb].s[step][1])}}};
+const paint=(focus)=>{$('#stage').innerHTML=stageHTML(KB[kb]);heat();const y=$('#play').getBoundingClientRect().top;if(y<-4&&innerWidth<=900||y<-260)$('#stage').scrollIntoView();const h=$('#mock .hotx');if(h&&innerWidth>900&&h.getBoundingClientRect().bottom>innerHeight-10)h.scrollIntoView({block:'center'});if(focus)$('#next')?.focus({preventScroll:true})};
+const to=(i,f)=>{const n=KB[kb].s.length;if(i>=n){mark(kb+1);go('kb'+(kb<KB.length-1?kb+2:1));return}if(i<0)return;step=i;if(i===n-1)mark(kb+1);swap('kb'+(kb+1)+(i?'-'+(i+1):''));paint(f);const l=$('#list .cols');if(l)l.innerHTML=listHTML()};
+
+/* ---------- Luồng, checklist, lỗi ---------- */
+const flowHTML=()=>{const c=ST[S.st];return `<div class="w main"><h1>Thẻ lịch hẹn đi qua những trạng thái nào</h1><p class="sub">Trạng thái trên thẻ là cách các bộ phận bàn giao khách cho nhau. Bấm vào ô có viền xanh để đưa khách mẫu đi tiếp.</p>
+<div class="two"><div class="flow">${['chua','da','cho','xq','kham','xong','huy','kd','ve'].map(k=>`<button type="button" class="st ${k===S.st?'now':c.to.includes(k)?'nx':'far'}" style="background:${COL[k][1]}" data-st="${k}" ${k===S.st?'aria-current="true"':''}>${COL[k][0]}<small>${ST[k].s}</small></button>`).join('')}</div>
+<div class="info"><div class="trail">${S.trail.map(k=>`<span>${COL[k][0]}</span>`).join('')}</div><h2>${COL[S.st][0]}</h2><p><b>Ai đưa thẻ vào đây:</b> ${rn(c.r)}</p><p>${c.d}</p>${c.to.length?`<p><b>Đi tiếp được tới:</b> ${c.to.map(k=>COL[k][0]).join(', ')}.</p>`:'<p class="warn">Đây là trạng thái cuối. Cuối ngày mọi thẻ phải nằm ở một trong ba trạng thái cuối: Đã ra về, Khách huỷ, Không đến.</p>'}<p class="say" id="say" role="status"></p><div class="bar" style="margin:0"><button type="button" class="btn" id="re">Đi lại từ đầu</button></div></div></div>
+<div class="after"><p>Trên bảng Kanban, chấm cam là khách vãng lai, chấm xanh là khách đặt online.</p><div class="links"><a href="#kb1">Xem đủ các bước trong KB1</a><a href="${HL}01-lich-hen/van-hanh-kanban-va-chuyen-trang-thai/">Tài liệu Hilab: Kanban và chuyển trạng thái</a></div></div></div>`};
+const ckKey=()=>'ck-'+today();
+const ckHTML=()=>{const on=mem.get(ckKey(),[]),d=new Date();return `<div class="w main"><h1>Checklist ngày ${d.getDate()}/${d.getMonth()+1}</h1><p class="sub">Dấu tick chỉ lưu trên máy này và tự làm mới khi sang ngày. Lịch cũ chưa đưa về trạng thái cuối là lý do thông báo nhắc lịch hiện mãi.</p><div class="ckl">${CL.map(([t,l],a)=>{const n=l.filter((_,b)=>on.includes(a+'-'+b)).length;return `<section><h2>${t}</h2><div class="pb"><i style="width:${n/l.length*100}%"></i></div><p class="foot" style="margin:0">Xong ${n} trên ${l.length}</p>${l.map((x,b)=>`<label><input type="checkbox" data-ck="${a}-${b}" id="ck${a}${b}" ${on.includes(a+'-'+b)?'checked':''}><span><b>${rn(x[0])}</b>${x[1]}</span></label>`).join('')}</section>`}).join('')}</div><div class="bar" style="margin-top:22px"><button type="button" class="btn" id="ckre">Bỏ hết dấu tick</button></div></div>`};
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const erList=()=>{const q=plain(S.q.trim()),l=ER.filter(e=>!q||q.split(/\s+/).every(w=>plain(e.slice(0,3).join(' ')).includes(w)));return l.length?l.map(e=>`<details class="err" ${q&&l.length<4?'open':''}><summary>${e[0]}</summary><div>${e[1]?`<p><b>Thường do:</b> ${e[1]}</p>`:''}<p><b>Cách xử lý:</b> ${linkKB(e[2])}</p>${e[3]?`<p><a href="#${e[3]}">Xem trên màn hình mô phỏng</a></p>`:''}</div></details>`).join(''):'<p style="padding:18px 0">Không thấy lỗi này. Soạn tin báo lỗi ở mẫu bên cạnh rồi gửi vào nhóm hỗ trợ.</p>'};
+const msg=()=>{const f=S.f;return `Cơ sở: ${f.cs||'…'}\nVai trò: ${f.vt}\nMã khách hàng: ${f.ma||'…'}\nĐang làm bước: ${f.buoc||'…'}\nPhần mềm báo: ${f.bao||'…'}\nMức độ: ${f.gap}\nẢnh chụp: gửi kèm, đã che tên và số điện thoại`};
+const erHTML=()=>{const f=S.f,sel=(i,l,o)=>`<label>${l}<select class="inp" id="f-${i}">${o.map(x=>`<option ${x===f[i]?'selected':''}>${x}</option>`).join('')}</select></label>`,inp=(i,l,p)=>`<label>${l}<input class="inp" id="f-${i}" value="${esc(f[i])}" placeholder="${p}" autocomplete="off"></label>`;return `<div class="w main"><h1>Lỗi hay gặp và cách xử lý</h1><p class="sub">Lấy từ trao đổi thật giữa phòng khám và Hilab, từ 10/09 đến 25/12/2026.</p><div class="two" style="margin-top:22px"><section><label for="erq" class="sr">Tìm lỗi</label><input class="inp" id="erq" type="search" placeholder="Gõ lỗi đang gặp, ví dụ: không thấy dịch vụ" value="${esc(S.q)}"><div id="erl" style="margin-top:8px">${erList()}</div></section>
+<section class="frm"><h2>Soạn tin báo lỗi</h2>${inp('cs','Cơ sở','Ví dụ: Yên Lãng')}${sel('vt','Vai trò',Object.values(ROLE).map(r=>r[0]))}${inp('ma','Mã khách hàng','Ví dụ: 000123')}${inp('buoc','Đang làm bước nào','Ví dụ: KB8, bước 4')}${inp('bao','Phần mềm báo gì','Chép nguyên câu báo lỗi')}${sel('gap','Mức độ',['Không gấp','Gấp, khách đang chờ'])}<div class="out" id="out">${esc(msg())}</div><button type="button" class="btn p" id="copy" style="flex:none">Chép tin nhắn</button><p class="say" id="say" role="status"></p></section></div></div>`};
+
+/* ---------- Điều hướng ---------- */
+const draw=()=>{app.innerHTML=view==='kb'?kbView():view==='luong'?flowHTML():view==='checklist'?ckHTML():erHTML();if(view==='kb'){heat();const l=$('#list');l.open=innerWidth>1180}
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const route=()=>{const h=location.hash.slice(1),m=h.match(/^kb(\d+)(?:-(\d+))?$/);const old=view+kb;
+ if(m&&KB[m[1]-1]){view='kb';kb=m[1]-1;step=Math.min(Math.max((m[2]||1)-1,0),KB[kb].s.length-1)}else view=['luong','checklist','loi'].includes(h)?h:'kb';
+ draw();if(old!==view+kb)scrollTo(0,0)};
+const say=t=>{const e=$('#say');if(e)e.textContent=t};
+const untip=()=>$('.tip')?.remove();
+
+app.addEventListener('click',e=>{const t=e.target,b=s=>t.closest(s);let x;
+ if(x=b('.q')){const was=$('.tip')?.dataset.i===x.dataset.q;untip();if(was)return;const m=$('#mock'),r=x.getBoundingClientRect(),p=m.getBoundingClientRect(),d=document.createElement('div');d.className='tip';d.dataset.i=x.dataset.q;d.setAttribute('role','status');d.textContent=EX[x.dataset.q];m.append(d);const h=d.offsetHeight,w=d.offsetWidth;d.style.left=Math.max(10,Math.min(r.left-p.left-20,p.width-w-10))+'px';const y=r.bottom-p.top+8;d.style.top=(y+h>p.height-6?Math.max(6,r.top-p.top-h-8):y)+'px';return}
+ untip();
+ if(x=b('[data-role]')){S.role=x.dataset.role;mem.set('role',S.role);if(S.role&&!KB[kb].r.includes(S.role)){kb=KB.findIndex(k=>k.r.includes(S.role));step=0;swap('kb'+(kb+1))}const sc=$('.roles').scrollLeft;draw();$('.roles').scrollLeft=sc;$(`[data-role="${S.role}"]`).focus({preventScroll:true});return}
+ if(x=b('[data-kb]'))return go('kb'+x.dataset.kb);
+ if(x=b('[data-s]'))return to(+x.dataset.s);
+ if(b('#prev'))return to(step-1,1);if(b('#next'))return to(step+1,1);
+ if(b('#all')){S.all=!S.all;const y=scrollY;draw();scrollTo(0,y);$('#all').focus({preventScroll:true});return}
+ if(b('#mock')){const s=KB[kb].s[step];x=b('[data-t]');if(x&&x.dataset.t===s[5])return KB[kb].sit?say('Đúng chỗ rồi.'):step===KB[kb].s.length-1?(mark(kb+1),say('Đúng chỗ rồi. Kịch bản kết thúc ở đây.')):to(step+1);if(b('button')||x)say(S.quiz?'Chưa đúng chỗ. Đọc lại việc cần làm rồi thử tiếp.':'Bước này bấm vào chỗ có viền cam.');return}
+ if(x=b('[data-st]')){const k=x.dataset.st;if(k===S.st)return;if(ST[S.st].to.includes(k)){S.trail=[...S.trail,k];S.st=k;draw()}else say(`Từ ${COL[S.st][0]} không chuyển thẳng sang ${COL[k][0]} được.`);return}
+ if(b('#re')){S.st='chua';S.trail=['chua'];return draw()}
+ if(b('#ckre')){mem.set(ckKey(),[]);return draw()}
+ if(b('#copy')){const ok=()=>say('Đã chép. Dán vào nhóm hỗ trợ.'),no=()=>say('Máy không cho chép tự động. Hãy bôi đen đoạn trên để chép.');try{navigator.clipboard.writeText(msg()).then(ok,no)}catch{no()}}
+});
+app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hotx:not(button)')){e.preventDefault();e.target.click()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')untip();if(view!=='kb'||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&step<KB[kb].s.length-1)to(step+1);if(e.key==='ArrowLeft')to(step-1)});
+app.addEventListener('change',e=>{const t=e.target;if(t.id==='quiz'){S.quiz=t.checked;paint();$('#quiz').focus({preventScroll:true})}if(t.dataset.ck){const on=new Set(mem.get(ckKey(),[]));t.checked?on.add(t.dataset.ck):on.delete(t.dataset.ck);mem.set(ckKey(),[...on]);const id=t.id;draw();$('#'+id).focus({preventScroll:true})}});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='erq'){S.q=t.value;$('#erl').innerHTML=erList()}if(t.id.startsWith('f-')){S.f[t.id.slice(2)]=t.value;$('#out').textContent=msg()}});
+addEventListener('hashchange',route);
+let wide=innerWidth>1180;addEventListener('resize',()=>{const n=innerWidth>1180;if(n!==wide){wide=n;const l=$('#list');if(l)l.open=n}untip()});
+const start=d=>{if(d&&d.S)S={...S,...d.S,f:{...S.f,...d.S.f}};if(!ROLE[S.role])S.role='';route()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
